@@ -62,6 +62,23 @@
   .chip { border-radius: 999px; padding: 4px 16px; border: 2px solid var(--green); }
   .chip.fast { background: var(--green); color: var(--on-green); }
 
+  .order-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .order-list a {
+    display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink);
+    font-weight: 900; font-size: 20px; border: 2px solid var(--line); border-radius: 14px; padding: 8px 16px 8px 10px;
+  }
+  .order-list a:hover { border-color: var(--track); }
+  .order-list .arrow { font-size: 24px; font-weight: 900; color: var(--muted); }
+  .num {
+    display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+    background: var(--track); color: var(--track-ink); font-weight: 900; font-size: 16px; flex: none;
+  }
+  .part { margin-top: 40px; scroll-margin-top: 16px; }
+  .part-label {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 14px; padding-bottom: 10px;
+    font-size: clamp(22px, 5vw, 28px); font-weight: 900; border-bottom: 3px solid var(--track);
+  }
+
   .baton { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
   .baton svg { width: 100%; max-width: 420px; height: auto; }
 </style>
@@ -74,6 +91,19 @@
     <h1>Shawn的運動會</h1>
     <p>今年運動會，我要跳舞，還有接力賽！ <span class="en">Shawn's Sports Day</span></p>
   </section>
+
+  <section class="block order" data-read>
+    <div class="heading-row"><h2>運動會的順序</h2><span class="read-slot"></span></div>
+    <p>跳舞和接力賽是分開的兩個項目。先跳舞，再比接力賽。</p>
+    <ol class="order-list">
+      <li><a href="#dance"><span class="num">1</span><span>先跳舞</span></a></li>
+      <li aria-hidden="true" class="arrow">→</li>
+      <li><a href="#relay"><span class="num">2</span><span>再比接力賽</span></a></li>
+    </ol>
+  </section>
+
+  <div class="part" id="dance">
+    <p class="part-label"><span class="num">1</span>第一個項目：跳舞</p>
 
   <section class="block" data-read>
     <div class="heading-row"><h2>運動會要跳的舞</h2><span class="read-slot"></span></div>
@@ -112,8 +142,19 @@
     </div>
   </section>
 
+  </div>
+
+  <div class="part" id="relay">
+    <p class="part-label"><span class="num">2</span>第二個項目：接力賽</p>
+
   <section class="block" data-read>
-    <div class="heading-row"><h2>練習接力賽</h2><span class="read-slot"></span></div>
+    <div class="heading-row"><h2>什麼是接力賽</h2><span class="read-slot"></span></div>
+    <p>接力賽要拿著棒子跑步。自己跑完以後，要把棒子傳給下一個人，讓他接著跑。</p>
+    <p>我以前在幼稚園的時候，就有練習過接力賽了！</p>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>在體育課練習接力賽</h2><span class="read-slot"></span></div>
     <p>運動會有接力賽，所以在體育課的時候，我們都要練習接力賽。</p>
     <p>可是有一個跑最快的同學，運動會那天沒有要來。</p>
     <div class="baton" aria-hidden="true">
@@ -131,6 +172,7 @@
       </svg>
     </div>
   </section>
+  </div>
 
   <footer>作者：Shawn · 2026年11月</footer>
 </div>
