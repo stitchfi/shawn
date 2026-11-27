@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shawn的運動會</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  /* Sports day: running-track red with white lane lines; each dance gets its own outfit color */
+  :root {
+    --track: #c4513a;
+    --track-ink: #ffffff;
+    --song1: #e9eef2;   /* white long pants */
+    --song2: #d8343a;   /* red top */
+    --song3: #23262b;   /* black long pants */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --track: #9c3f2d; --song1: #cfd6dc; --song2: #e0484e; --song3: #0e1013; }
+  }
+
+  .hero {
+    margin: 16px 0 36px; border-radius: 20px; overflow: hidden; position: relative;
+    background: var(--track); color: var(--track-ink); box-shadow: var(--shadow);
+    padding: 32px 24px 34px;
+  }
+  /* lane lines */
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(180deg, transparent 0 46px, rgba(255,255,255,.28) 46px 49px);
+  }
+  .hero > * { position: relative; }
+  .hero h1 { font-size: clamp(32px, 8vw, 54px); font-weight: 900; margin: 0; letter-spacing: .03em; text-wrap: balance; }
+  .hero p { margin: 6px 0 0; font-weight: 700; }
+  .hero .en { font-weight: 400; opacity: .85; font-size: .9em; }
+
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 24px; }
+  .block p { margin: 0; max-width: 60ch; }
+  .block p + p { margin-top: 8px; }
+
+  .songs { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 14px; }
+  .song { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: center; }
+  .song svg { grid-row: span 2; width: 44px; height: 64px; }
+  .song b { font-size: 18px; }
+  .song small { color: var(--muted); font-size: 14px; }
+
+  .speed { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; align-items: center; margin-top: 14px; }
+  .beat-box { border: 1px solid var(--line); border-radius: 14px; padding: 16px; display: grid; gap: 12px; justify-items: center; }
+  .beats { display: flex; gap: 10px; }
+  .beat { width: 22px; height: 22px; border-radius: 50%; background: var(--green-soft); border: 2px solid var(--green); }
+  .beat.lit { background: var(--green); }
+  .speed-btns { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+  .speed-btns button {
+    font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); background: var(--green-soft);
+    border: 1px solid var(--line); border-radius: 999px; padding: 6px 16px; cursor: pointer;
+  }
+  .speed-btns button[aria-pressed="true"] { background: var(--green); color: var(--on-green); border-color: var(--green); }
+  .speed-btns button:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+  .beat-label { color: var(--muted); font-size: 14px; margin: 0; text-align: center; }
+  .steps-arrow { display: flex; align-items: center; justify-content: center; gap: 10px; font-weight: 900; font-size: 22px; flex-wrap: wrap; }
+  .chip { border-radius: 999px; padding: 4px 16px; border: 2px solid var(--green); }
+  .chip.fast { background: var(--green); color: var(--on-green); }
+
+  .baton { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
+  .baton svg { width: 100%; max-width: 420px; height: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="back"><a href="../">← 回到 Shawn 的作品集</a></nav>
+
+  <section class="hero">
+    <h1>Shawn的運動會</h1>
+    <p>今年運動會，我要跳舞，還有接力賽！ <span class="en">Shawn's Sports Day</span></p>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>運動會要跳的舞</h2><span class="read-slot"></span></div>
+    <p>運動會我們要跳舞。老師有拍跳舞的示範影片，總共有三段。</p>
+    <div class="songs">
+      <div class="song">
+        <svg viewBox="0 0 44 64" aria-hidden="true"><circle cx="22" cy="9" r="7" fill="var(--muted)"/><rect x="11" y="18" width="22" height="20" rx="5" fill="var(--song1)" stroke="var(--line)"/><rect x="12" y="37" width="9" height="25" rx="3" fill="var(--song1)" stroke="var(--line)"/><rect x="23" y="37" width="9" height="25" rx="3" fill="var(--song1)" stroke="var(--line)"/></svg>
+        <b>第一首。</b><small>白色長褲的影片</small>
+      </div>
+      <div class="song">
+        <svg viewBox="0 0 44 64" aria-hidden="true"><circle cx="22" cy="9" r="7" fill="var(--muted)"/><rect x="11" y="18" width="22" height="16" rx="5" fill="var(--song2)"/><rect x="13" y="34" width="18" height="10" rx="2" fill="#8fa9c2"/><rect x="14" y="44" width="6" height="18" rx="3" fill="var(--muted)"/><rect x="24" y="44" width="6" height="18" rx="3" fill="var(--muted)"/></svg>
+        <b>第二首。</b><small>紅色衣服的影片</small>
+      </div>
+      <div class="song">
+        <svg viewBox="0 0 44 64" aria-hidden="true"><circle cx="22" cy="9" r="7" fill="var(--muted)"/><rect x="11" y="18" width="22" height="20" rx="5" fill="var(--song1)" stroke="var(--line)"/><rect x="12" y="37" width="9" height="25" rx="3" fill="var(--song3)"/><rect x="23" y="37" width="9" height="25" rx="3" fill="var(--song3)"/></svg>
+        <b>兩首合在一起。</b><small>黑色長褲的影片</small>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>我在家怎麼練習跳舞</h2><span class="read-slot"></span></div>
+    <p>我在家有練習跳舞。練習的時候，我會先放兩倍的速度，再變成一倍的速度。這樣我會覺得一倍的速度很簡單！</p>
+    <div class="speed">
+      <div class="steps-arrow" aria-hidden="true"><span class="chip fast">2 倍速</span><span>→</span><span class="chip">1 倍速</span><span>→</span><span>很簡單！</span></div>
+      <div class="beat-box">
+        <div class="beats" id="beats" aria-hidden="true">
+          <span class="beat"></span><span class="beat"></span><span class="beat"></span><span class="beat"></span>
+        </div>
+        <div class="speed-btns" role="group" aria-label="選擇速度">
+          <button type="button" data-speed="2" aria-pressed="true">2 倍速</button>
+          <button type="button" data-speed="1" aria-pressed="false">1 倍速</button>
+        </div>
+        <p class="beat-label" id="beat-label">2 倍速：節拍好快！</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>練習接力賽</h2><span class="read-slot"></span></div>
+    <p>運動會有接力賽，所以在體育課的時候，我們都要練習接力賽。</p>
+    <p>可是有一個跑最快的同學，運動會那天沒有要來。</p>
+    <div class="baton" aria-hidden="true">
+      <svg viewBox="0 0 420 90">
+        <rect x="0" y="62" width="420" height="4" fill="var(--line)"/>
+        <g fill="var(--green)">
+          <circle cx="70" cy="18" r="9"/><path d="M70 28 L62 50 L50 62 M62 50 L76 62 M70 32 L86 40 M70 32 L56 42" stroke="var(--green)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </g>
+        <rect x="86" y="34" width="22" height="7" rx="3" fill="var(--track)" transform="rotate(-15 97 37)"/>
+        <g fill="var(--muted)">
+          <circle cx="150" cy="18" r="9"/><path d="M150 28 L142 50 L130 62 M142 50 L156 62 M150 32 L134 40 M150 32 L164 42" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        </g>
+        <path d="M200 40 H380" stroke="var(--line)" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
+        <path d="M372 30 L390 40 L372 50" stroke="var(--line)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <footer>作者：Shawn · 2026年11月</footer>
+</div>
+
+<script>
+  (function () {
+    const beats = document.querySelectorAll('#beats .beat');
+    const label = document.getElementById('beat-label');
+    const btns = document.querySelectorAll('.speed-btns button');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let speed = 2, i = 0, timer = null;
+    function tick() {
+      beats.forEach((b, n) => b.classList.toggle('lit', n === i));
+      i = (i + 1) % beats.length;
+    }
+    function start() {
+      clearInterval(timer);
+      if (reduce) { beats.forEach(b => b.classList.add('lit')); return; }
+      timer = setInterval(tick, speed === 2 ? 250 : 500);
+      tick();
+    }
+    btns.forEach(btn => btn.addEventListener('click', () => {
+      speed = Number(btn.dataset.speed);
+      btns.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      label.textContent = speed === 2 ? '2 倍速：節拍好快！' : '1 倍速：變慢了，很簡單！';
+      start();
+    }));
+    start();
+  })();
+</script>
+<script src="../read-aloud.js"></script>
+</body>
+</html>

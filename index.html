@@ -21,6 +21,7 @@
   }
   .project:hover { transform: translateY(-3px); }
   @media (prefers-reduced-motion: reduce) { .project { transition: none; } .project:hover { transform: none; } }
+  .project-art { width: 100%; height: auto; aspect-ratio: 4 / 3; display: block; }
   .project img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--green-soft); }
   .project-body { padding: 14px 18px 18px; }
   .tag { display: inline-block; background: var(--green-soft); color: var(--green); font-weight: 700; font-size: 13px; border-radius: 999px; padding: 1px 10px; }
@@ -37,6 +38,18 @@
 
   <h2>我的作品</h2>
   <section class="projects">
+    <a class="project" href="sports-day/">
+      <svg class="project-art" viewBox="0 0 400 300" role="img" aria-label="紅色跑道和白色跑道線">
+        <rect width="400" height="300" fill="#c4513a"/>
+        <g stroke="#ffffff" stroke-opacity=".45" stroke-width="4"><path d="M0 60 H400 M0 120 H400 M0 180 H400 M0 240 H400"/></g>
+        <text x="200" y="168" text-anchor="middle" font-size="64" font-weight="900" fill="#ffffff" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">運動會</text>
+      </svg>
+      <div class="project-body">
+        <span class="tag">學校活動 · 2026年11月</span>
+        <h3>我的運動會</h3>
+        <p>運動會要跳舞和接力賽，我在家用 2 倍速練習跳舞！</p>
+      </div>
+    </a>
     <a class="project" href="badminton/">
       <img src="badminton/photos/racket.jpg" alt="Shawn 的薄荷綠色小朋友羽毛球拍">
       <div class="project-body">
