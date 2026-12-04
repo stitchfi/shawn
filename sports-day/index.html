@@ -80,7 +80,7 @@
   }
 
   .baton { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
-  .baton svg { width: 100%; max-width: 420px; height: auto; }
+  .baton svg { width: 100%; max-width: 520px; height: auto; }
 </style>
 </head>
 <body>
@@ -157,18 +157,57 @@
     <div class="heading-row"><h2>在體育課練習接力賽</h2><span class="read-slot"></span></div>
     <p>運動會有接力賽，所以在體育課的時候，我們都要練習接力賽。</p>
     <p>可是有一個跑最快的同學，運動會那天沒有要來。</p>
+    <p>我們的接力賽是<b>折返跑</b>：先跑到三角錐那裡，繞過三角錐再跑回來，然後把棒子傳給下一個人。</p>
     <div class="baton" aria-hidden="true">
-      <svg viewBox="0 0 420 90">
-        <rect x="0" y="62" width="420" height="4" fill="var(--line)"/>
-        <g fill="var(--green)">
-          <circle cx="70" cy="18" r="9"/><path d="M70 28 L62 50 L50 62 M62 50 L76 62 M70 32 L86 40 M70 32 L56 42" stroke="var(--green)" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <svg viewBox="0 0 470 140">
+        <defs>
+          <linearGradient id="cone-body" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#ff8a2a"/>
+            <stop offset=".35" stop-color="#ffa04a"/>
+            <stop offset=".7" stop-color="#f26b12"/>
+            <stop offset="1" stop-color="#c84e06"/>
+          </linearGradient>
+          <linearGradient id="cone-band" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stop-color="#f4f4f4"/>
+            <stop offset=".4" stop-color="#ffffff"/>
+            <stop offset="1" stop-color="#cfcfcf"/>
+          </linearGradient>
+          <linearGradient id="cone-base" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0" stop-color="#4a4a4a"/>
+            <stop offset="1" stop-color="#222222"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ground -->
+        <rect x="0" y="104" width="470" height="4" rx="2" fill="var(--line)"/>
+
+        <!-- runner with baton -->
+        <g transform="translate(0 42)">
+          <circle cx="70" cy="18" r="9" fill="var(--green)"/>
+          <path d="M70 28 L62 50 L50 62 M62 50 L76 62 M70 32 L86 40 M70 32 L56 42" stroke="var(--green)" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <rect x="86" y="34" width="22" height="7" rx="3" fill="var(--track)" transform="rotate(-15 97 37)"/>
         </g>
-        <rect x="86" y="34" width="22" height="7" rx="3" fill="var(--track)" transform="rotate(-15 97 37)"/>
-        <g fill="var(--muted)">
-          <circle cx="150" cy="18" r="9"/><path d="M150 28 L142 50 L130 62 M142 50 L156 62 M150 32 L134 40 M150 32 L164 42" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <!-- next runner waiting -->
+        <g transform="translate(0 42)">
+          <circle cx="150" cy="18" r="9" fill="var(--muted)"/>
+          <path d="M150 28 L142 50 L130 62 M142 50 L156 62 M150 32 L134 40 M150 32 L164 42" stroke="var(--muted)" stroke-width="5" stroke-linecap="round" fill="none"/>
         </g>
-        <path d="M200 40 H380" stroke="var(--line)" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/>
-        <path d="M372 30 L390 40 L372 50" stroke="var(--line)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+        <!-- run out, round the cone, run back -->
+        <path d="M195 22 H400 A 24 24 0 0 1 424 46 V100 A 24 24 0 0 1 400 124 H200" stroke="var(--muted)" stroke-opacity=".55" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" fill="none"/>
+        <path d="M212 114 L196 124 L212 134" stroke="var(--muted)" stroke-opacity=".75" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="280" y="15" font-size="13" font-weight="700" fill="var(--muted)" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">跑過去</text>
+        <text x="280" y="138" font-size="13" font-weight="700" fill="var(--muted)" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">跑回來</text>
+
+        <!-- traffic cone -->
+        <ellipse cx="384" cy="108" rx="52" ry="6" fill="#000000" fill-opacity=".18"/>
+        <path d="M330 99 L438 99 L428 90 L340 90 Z" fill="#5a5a5a"/>
+        <rect x="330" y="98" width="108" height="9" rx="2.5" fill="url(#cone-base)"/>
+        <path d="M378 34 Q384 29 390 34 L418 95 Q384 102 350 95 Z" fill="url(#cone-body)"/>
+        <path d="M370 52 Q384 55.5 398 52 L403 63 Q384 67 365 63 Z" fill="url(#cone-band)"/>
+        <path d="M361 72 Q384 76 407 72 L413 84 Q384 89 355 84 Z" fill="url(#cone-band)"/>
+        <path d="M380 38 L356 90" stroke="#ffffff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="384" cy="33" rx="6" ry="2.2" fill="#ffb978"/>
       </svg>
     </div>
   </section>
