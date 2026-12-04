@@ -58,42 +58,49 @@
   .love .read-btn { background: transparent; color: var(--mint-ink); border-color: var(--mint-ink); }
   .love.reading { outline-color: var(--mint-ink); }
   .love .big { font-size: clamp(22px, 5vw, 28px); font-weight: 900; margin: 0; }
+  .love .en-h, .love .en-text { color: var(--mint-ink); opacity: .8; }
+  .hero .en-h, .hero .en-text { color: inherit; opacity: .85; }
+  .stage .say .en-text { font-weight: 400; font-size: 15px; }
+  .stage b .en-text { font-weight: 400; }
+  .block p.en-text { margin-top: 4px; }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <nav class="back"><a href="../">← 回到 Shawn 的作品集</a></nav>
+  <nav class="back"><a href="../">← 回到 Shawn 的作品集 <span lang="en">Back to home</span></a></nav>
 
   <section class="hero">
-    <div class="hero-text">
-      <h1>Shawn的<span>羽毛球</span></h1>
+    <div class="hero-text" data-read>
+      <h1>Shawn的<span>羽毛球</span><span class="en-h" lang="en">Shawn's Badminton</span></h1>
       <p>我在學打羽毛球，而且越打越好！</p>
-      <p lang="en" style="font-size:.85em">Shawn's Badminton</p>
+      <p class="en-text" lang="en">I'm learning badminton, and I keep getting better!</p>
+      <div class="read-row"><span class="read-slot"></span></div>
     </div>
     <img src="photos/racket.jpg" alt="Shawn 的小朋友羽毛球拍，薄荷綠色，放在綠色的球場上，旁邊有一顆羽毛球">
   </section>
 
   <section class="block" data-read>
-    <div class="heading-row"><h2>換了新球拍</h2><span class="read-slot"></span></div>
+    <div class="heading-row"><h2>換了新球拍<span class="en-h" lang="en">My New Racket</span></h2><span class="read-slot"></span></div>
     <p>我原本用的羽毛球拍是大人用的，後來換成小朋友的羽毛球拍。上面照片裡薄荷綠色的，就是我現在用的球拍。</p>
+    <p class="en-text" lang="en">At first I used a grown-up racket. Then I switched to a kids' racket. The mint green racket in the photo above is the one I use now.</p>
   </section>
 
   <section class="block" data-read>
-    <div class="heading-row"><h2>我進步了</h2><span class="read-slot"></span></div>
+    <div class="heading-row"><h2>我進步了<span class="en-h" lang="en">I Got Better</span></h2><span class="read-slot"></span></div>
     <div class="progress">
       <div class="stage">
-        <b>第一次打的時候</b>
+        <b>第一次打的時候<span class="en-text" lang="en">The first time I played:</span></b>
         <div class="hits" aria-hidden="true">
           <span class="hit yes"></span><span class="hit"></span><span class="hit yes"></span><span class="hit"></span><span class="hit"></span><span class="hit yes"></span>
         </div>
-        <div class="say">沒有每次都打得到。</div>
+        <div class="say">沒有每次都打得到。<span class="en-text" lang="en">I couldn't hit it every time.</span></div>
       </div>
       <div class="stage now">
-        <b>現在</b>
+        <b>現在<span class="en-text" lang="en">Now:</span></b>
         <div class="hits" aria-hidden="true">
           <span class="hit yes"></span><span class="hit yes"></span><span class="hit yes"></span><span class="hit yes"></span><span class="hit yes"></span><span class="hit yes"></span>
         </div>
-        <div class="say">每一次打，差不多都打得到了！</div>
+        <div class="say">每一次打，差不多都打得到了！<span class="en-text" lang="en">I hit it almost every time!</span></div>
       </div>
     </div>
   </section>
@@ -101,14 +108,16 @@
   <div class="two">
     <img class="photo" src="photos/shuttlecocks.jpg" alt="球場上排成一排一排的羽毛球" loading="lazy">
     <section class="block" data-read>
-      <div class="heading-row"><h2>教練的獎勵</h2><span class="read-slot"></span></div>
+      <div class="heading-row"><h2>教練的獎勵<span class="en-h" lang="en">My Coach's Rewards</span></h2><span class="read-slot"></span></div>
       <p>如果我打得很好，我的羽毛球教練就會送我飲料或是其他東西。</p>
+      <p class="en-text" lang="en">When I play really well, my badminton coach gives me a drink or something else.</p>
     </section>
   </div>
 
   <section class="block love" data-read>
-    <div class="heading-row"><h2>為什麼我喜歡羽毛球</h2><span class="read-slot"></span></div>
+    <div class="heading-row"><h2>為什麼我喜歡羽毛球<span class="en-h" lang="en">Why I Love Badminton</span></h2><span class="read-slot"></span></div>
     <p class="big">我很喜歡練羽毛球，因為我覺得它很好玩！</p>
+    <p class="en-text" lang="en">I really like practicing badminton because it's so much fun!</p>
   </section>
 
   <footer>作者：Shawn · 2026年11月</footer>

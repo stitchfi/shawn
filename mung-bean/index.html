@@ -34,6 +34,11 @@
   .photos button:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; }
   .photos img { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; background: var(--green-soft); }
   .card p { margin: 12px 20px 18px; max-width: 60ch; }
+  .card p:has(+ .en-text) { margin-bottom: 6px; }
+  .card p.en-text { margin-top: 0; }
+  .fact .en-text { font-size: 12px; }
+  .read-row { display: flex; justify-content: center; margin-top: 12px; }
+  .read-row .read-slot { margin-left: 0; }
 
   .learn { background: var(--green-soft); border-radius: 18px; padding: 20px 22px; margin-bottom: 48px; }
   .learn ul { margin: 0; padding-left: 1.2em; }
@@ -49,28 +54,29 @@
 </head>
 <body>
 <div class="wrap">
-  <nav class="back"><a href="../">← 回到 Shawn 的首頁</a></nav>
+  <nav class="back"><a href="../">← 回到 Shawn 的作品集 <span lang="en">Back to home</span></a></nav>
 
-  <header>
+  <header data-read>
     <svg class="sprout" viewBox="0 0 64 64" aria-hidden="true">
       <path d="M32 58 V30" stroke="var(--green)" stroke-width="4" stroke-linecap="round" fill="none"/>
       <path d="M32 32 C20 32 12 24 10 12 C24 12 32 20 32 32 Z" fill="var(--green)"/>
       <path d="M32 26 C40 24 48 16 52 6 C40 6 32 14 32 26 Z" fill="var(--green)" opacity=".75"/>
       <ellipse cx="32" cy="58" rx="14" ry="4" fill="var(--line)"/>
     </svg>
-    <h1>Shawn的<span>綠豆</span>發芽日記</h1>
-    <p class="sub">我把綠豆放在濕棉花上，每天觀察它怎麼長大！
-      <span class="en">Shawn's Mung Bean Sprouting Diary</span></p>
+    <h1>Shawn的<span>綠豆</span>發芽日記<span class="en-h" lang="en">Shawn's Mung Bean Sprouting Diary</span></h1>
+    <p class="sub">我把綠豆放在濕棉花上，每天觀察它怎麼長大！</p>
+    <p class="sub en-text" lang="en">I put mung beans on wet cotton and watched them grow every day!</p>
+    <div class="read-row"><span class="read-slot"></span></div>
   </header>
 
-  <section class="facts" aria-label="實驗資料">
-    <div class="fact"><b>6 顆</b><small>綠豆 Mung beans</small></div>
-    <div class="fact"><b>濕棉花</b><small>放在透明塑膠杯裡</small></div>
-    <div class="fact"><b>11月3日</b><small>開始實驗 Day 1</small></div>
-    <div class="fact"><b>7 天</b><small>從豆子長成小苗</small></div>
+  <section class="facts" aria-label="實驗資料 Experiment facts">
+    <div class="fact"><b>6 顆</b><small>綠豆<span class="en-text" lang="en">6 mung beans</span></small></div>
+    <div class="fact"><b>濕棉花</b><small>放在透明塑膠杯裡<span class="en-text" lang="en">Wet cotton in a clear plastic cup</span></small></div>
+    <div class="fact"><b>11月3日</b><small>開始實驗<span class="en-text" lang="en">Day 1: November 3</span></small></div>
+    <div class="fact"><b>7 天</b><small>從豆子長成小苗<span class="en-text" lang="en">7 days from bean to seedling</span></small></div>
   </section>
 
-  <h2>觀察紀錄</h2>
+  <h2>觀察紀錄<span class="en-h" lang="en">My Observations</span></h2>
   <div class="timeline">
 
     <article class="day">
@@ -78,13 +84,14 @@
         <div class="card-head">
           <span class="badge">第 2 天</span><span class="date">2026年11月4日</span>
           <span class="read-slot"></span>
-          <h3>長出小白根了！</h3>
+          <h3>長出小白根了！<span class="en-h" lang="en">Day 2, November 4: Little white roots!</span></h3>
         </div>
         <div class="photos">
           <button type="button"><img src="photos/day2-a.jpg" alt="第2天：杯子裡的綠豆放在濕棉花上"></button>
           <button type="button"><img src="photos/day2-b.jpg" alt="第2天近照：綠豆長出白色的小根"></button>
         </div>
         <p>綠豆喝了水變得胖胖的，有幾顆的豆皮裂開，鑽出一條白白的小根（叫做<b>胚根</b>）。小根會往下長，去找水喝。</p>
+        <p class="en-text" lang="en">The beans drank water and got chubby. Some seed coats cracked open, and a little white root came out. It is called the radicle. The root grows down to look for water.</p>
       </div>
     </article>
 
@@ -93,12 +100,13 @@
         <div class="card-head">
           <span class="badge">第 3 天</span><span class="date">2026年11月5日</span>
           <span class="read-slot"></span>
-          <h3>莖彎彎的冒出來</h3>
+          <h3>莖彎彎的冒出來<span class="en-h" lang="en">Day 3, November 5: Curly stems pop up</span></h3>
         </div>
         <div class="photos">
           <button type="button"><img src="photos/day3.jpg" alt="第3天：綠豆長出彎彎的紫紅色莖" loading="lazy"></button>
         </div>
         <p>豆子的顏色變深了，還長出彎彎像小鉤子的莖，有一點紫紅色。其中一顆已經看得到淺綠色的芽，準備要站起來了！</p>
+        <p class="en-text" lang="en">The beans turned darker, and curly stems shaped like little hooks came out. They are a bit purple-red. On one bean I can already see a light green sprout, getting ready to stand up!</p>
       </div>
     </article>
 
@@ -107,12 +115,13 @@
         <div class="card-head">
           <span class="badge">第 6 天</span><span class="date">2026年11月8日</span>
           <span class="read-slot"></span>
-          <h3>葉子打開了！</h3>
+          <h3>葉子打開了！<span class="en-h" lang="en">Day 6, November 8: The leaves opened!</span></h3>
         </div>
         <div class="photos">
           <button type="button"><img src="photos/day6.jpg" alt="第6天：綠豆苗長高，長出綠色葉子" loading="lazy"></button>
         </div>
         <p>綠豆苗長得好快！莖變得又高又細，已經超過杯子了，最上面打開了綠色的葉子。有些豆子長得比較慢，還是小小的。</p>
+        <p class="en-text" lang="en">The sprouts grew so fast! The stems got tall and thin, taller than the cup, and green leaves opened at the top. Some beans grew more slowly and are still small.</p>
       </div>
     </article>
 
@@ -121,24 +130,25 @@
         <div class="card-head">
           <span class="badge">第 7 天</span><span class="date">2026年11月9日</span>
           <span class="read-slot"></span>
-          <h3>變成高高的小苗</h3>
+          <h3>變成高高的小苗<span class="en-h" lang="en">Day 7, November 9: Tall little seedlings</span></h3>
         </div>
         <div class="photos">
           <button type="button"><img src="photos/day7.jpg" alt="第7天：高高的綠豆苗從杯子裡長出來" loading="lazy"></button>
         </div>
         <p>只過了一個星期，小小的綠豆就變成高高的綠豆苗，長了好幾片葉子，還往旁邊彎過去，好像在找陽光。</p>
+        <p class="en-text" lang="en">In just one week, the tiny mung beans became tall seedlings with several leaves. They even bent to one side, like they were looking for sunlight.</p>
       </div>
     </article>
 
   </div>
 
   <section class="learn" data-read>
-    <div class="heading-row"><h2>我學到了什麼</h2><span class="read-slot"></span></div>
+    <div class="heading-row"><h2>我學到了什麼<span class="en-h" lang="en">What I Learned</span></h2><span class="read-slot"></span></div>
     <ul>
-      <li>綠豆只要有<b>水</b>、<b>空氣</b>和適合的<b>溫度</b>就能發芽，不一定要用泥土。</li>
-      <li>先長出來的是<b>根</b>，接著才是<b>莖</b>和<b>葉子</b>。</li>
-      <li>長出綠色葉子以後，植物就可以靠陽光自己製造養分。</li>
-      <li>每顆豆子長的速度都不一樣。</li>
+      <li>綠豆只要有<b>水</b>、<b>空氣</b>和適合的<b>溫度</b>就能發芽，不一定要用泥土。<span class="en-text" lang="en">Mung beans only need water, air and the right temperature to sprout. They don't need soil.</span></li>
+      <li>先長出來的是<b>根</b>，接著才是<b>莖</b>和<b>葉子</b>。<span class="en-text" lang="en">The root comes out first, then the stem and the leaves.</span></li>
+      <li>長出綠色葉子以後，植物就可以靠陽光自己製造養分。<span class="en-text" lang="en">Once a plant has green leaves, it can make its own food from sunlight.</span></li>
+      <li>每顆豆子長的速度都不一樣。<span class="en-text" lang="en">Every bean grows at a different speed.</span></li>
     </ul>
   </section>
 

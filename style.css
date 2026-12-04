@@ -37,7 +37,16 @@ h2 { font-size: 26px; margin: 0 0 16px; text-wrap: balance; }
 .back a { text-decoration: none; font-weight: 700; }
 .back a:hover { text-decoration: underline; }
 /* Read-aloud button (read-aloud.js) */
-.read-slot { margin-left: auto; display: inline-flex; }
+.read-slot { margin-left: auto; display: inline-flex; flex-wrap: wrap; gap: 6px; }
+.read-btn-en { border-style: dashed; }
+.read-row { display: flex; margin-top: 12px; position: relative; }
+.read-row .read-slot { margin-left: 0; }
+
+/* English text shown under the Chinese */
+.en-text { display: block; color: var(--muted); font-size: .92em; line-height: 1.55; margin-top: 2px; }
+p.en-text { margin-top: 2px; }
+h1 .en-h { font-size: .42em; letter-spacing: .02em; }
+.en-h { display: block; font-size: .62em; font-weight: 700; color: var(--muted); letter-spacing: .01em; line-height: 1.3; margin-top: 2px; }
 .read-btn {
   display: inline-flex; align-items: center; gap: 6px;
   font: inherit; font-size: 14px; font-weight: 700; line-height: 1;
