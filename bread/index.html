@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shawn的蔓越莓麵包</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=2">
+<style>
+  /* Bakery page: golden crust and cranberry red, laid out like a recipe card with stages */
+  :root {
+    --crust: #b8651d;
+    --crust-soft: #fbeedd;
+    --berry: #a3203a;
+    --on-crust: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --crust: #e0954a; --crust-soft: #2f2418; --berry: #e2566f; --on-crust: #1d1208; }
+  }
+
+  .hero {
+    margin: 16px 0 32px; border-radius: 20px; overflow: hidden; background: var(--card);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  }
+  .hero img { width: 100%; height: 100%; max-height: 420px; object-fit: cover; display: block; }
+  .hero-text { padding: 28px 24px; display: grid; align-content: center; gap: 4px; }
+  .hero h1 { font-size: clamp(30px, 7vw, 46px); font-weight: 900; margin: 0; letter-spacing: .02em; text-wrap: balance; }
+  .hero h1 span { color: var(--berry); }
+  .hero p { margin: 0; }
+
+  .ingredients { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .ingredients li { background: var(--crust-soft); border-radius: 999px; padding: 4px 14px; font-weight: 700; }
+  .ingredients li .en-text { display: inline; margin-left: 4px; font-weight: 400; }
+
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 22px; }
+  .block p { margin: 0; max-width: 60ch; }
+
+  .stage-title { display: flex; align-items: center; gap: 10px; }
+  .stage-num {
+    flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%;
+    background: var(--crust); color: var(--on-crust); font-weight: 900; font-size: 17px;
+  }
+  .steps { margin: 14px 0 0; padding-left: 1.5em; display: grid; gap: 8px; }
+  .steps li::marker { color: var(--crust); font-weight: 900; }
+  .steps b { color: var(--crust); }
+
+  .pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 14px; }
+  .pics figure { margin: 0; }
+  .pics img { width: 100%; max-width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 12px; display: block; background: var(--crust-soft); }
+  .pics figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+  .pics .wide img { aspect-ratio: 4 / 3; }
+
+  .tray { margin-top: 14px; max-width: 360px; }
+  .tray svg { width: 100%; height: auto; display: block; }
+
+  .taste { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: center; margin-top: 12px; }
+  .taste svg { width: 100%; max-width: 320px; height: auto; display: block; }
+  .taste ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="back"><a href="../">← 回到 Shawn 的作品集 <span lang="en">Back to home</span></a></nav>
+
+  <section class="hero">
+    <img src="photos/baked.jpg" alt="烤好的蔓越莓麵包，表面金黃亮亮的，排在烤盤上">
+    <div class="hero-text" data-read>
+      <h1>Shawn的<span>蔓越莓</span>麵包<span class="en-h" lang="en">Shawn's Cranberry Bread</span></h1>
+      <p>我自己做了蔓越莓麵包！下面是我做麵包的步驟。</p>
+      <p class="en-text" lang="en">I made cranberry bread by myself! Here are the steps I followed.</p>
+      <div class="read-row"><span class="read-slot"></span></div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>我用的材料<span class="en-h" lang="en">What I Used</span></h2><span class="read-slot"></span></div>
+    <ul class="ingredients">
+      <li>雞蛋，<span class="en-text" lang="en">eggs,</span></li>
+      <li>牛奶，<span class="en-text" lang="en">milk,</span></li>
+      <li>橄欖油，<span class="en-text" lang="en">olive oil,</span></li>
+      <li>麵粉，<span class="en-text" lang="en">flour,</span></li>
+      <li>起司，<span class="en-text" lang="en">cheese,</span></li>
+      <li>蔓越莓乾，<span class="en-text" lang="en">dried cranberries,</span></li>
+      <li>酵母，<span class="en-text" lang="en">yeast,</span></li>
+      <li>奶油。<span class="en-text" lang="en">and butter.</span></li>
+    </ul>
+    <div class="pics">
+      <figure><img src="photos/flour.jpg" alt="把麵粉倒進放在秤上的鋼盆" loading="lazy"><figcaption>麵粉 · Flour</figcaption></figure>
+      <figure><img src="photos/sugar-cranberries.jpg" alt="秤上的一小碗糖，旁邊有一碗切碎的蔓越莓乾" loading="lazy"><figcaption>蔓越莓乾 · Dried cranberries</figcaption></figure>
+      <figure><img src="photos/butter.jpg" alt="小碗裡的一塊奶油" loading="lazy"><figcaption>奶油 · Butter</figcaption></figure>
+    </div>
+  </section>
+
+  <h2>做法<span class="en-h" lang="en">How I Made It</span></h2>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h3 class="stage-title"><span class="stage-num" aria-hidden="true">1</span><span>做麵團<span class="en-h" lang="en">Step 1: Make the dough</span></span></h3><span class="read-slot"></span></div>
+    <ol class="steps">
+      <li>先打蛋。<span class="en-text" lang="en">First, crack the eggs.</span></li>
+      <li>再加牛奶。<span class="en-text" lang="en">Add the milk.</span></li>
+      <li>再加橄欖油。<span class="en-text" lang="en">Add the olive oil.</span></li>
+      <li>再加入麵粉。<span class="en-text" lang="en">Add the flour.</span></li>
+      <li>攪拌，再攪拌。<span class="en-text" lang="en">Stir, and stir again.</span></li>
+    </ol>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h3 class="stage-title"><span class="stage-num" aria-hidden="true">2</span><span>揉麵團<span class="en-h" lang="en">Step 2: Knead the dough</span></span></h3><span class="read-slot"></span></div>
+    <ol class="steps" start="6">
+      <li>再把麵團放在手上揉捏。<span class="en-text" lang="en">Hold the dough in your hands and knead it.</span></li>
+      <li>加入<b>起司</b>和<b>蔓越莓乾</b>。<span class="en-text" lang="en">Add the cheese and the dried cranberries.</span></li>
+      <li>再揉捏。<span class="en-text" lang="en">Knead it again.</span></li>
+    </ol>
+    <div class="pics">
+      <figure><img src="photos/mixing.jpg" alt="用粉紅色刮刀在鋼盆裡攪拌有蔓越莓的麵團" loading="lazy"><figcaption>攪拌 · Stirring</figcaption></figure>
+      <figure><img src="photos/kneading.jpg" alt="用手把麵團拉開揉捏，可以看到蔓越莓和起司" loading="lazy"><figcaption>揉捏 · Kneading</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h3 class="stage-title"><span class="stage-num" aria-hidden="true">3</span><span>發酵<span class="en-h" lang="en">Step 3: Let it rise</span></span></h3><span class="read-slot"></span></div>
+    <ol class="steps" start="9">
+      <li>讓酵母發酵 <b>30 分鐘</b>。<span class="en-text" lang="en">Let the yeast work for 30 minutes so the dough rises.</span></li>
+    </ol>
+    <div class="pics">
+      <figure><img src="photos/rising.jpg" alt="蓋著保鮮膜的鋼盆裡，正在發酵的麵團" loading="lazy"><figcaption>蓋上保鮮膜發酵 · Rising under plastic wrap</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h3 class="stage-title"><span class="stage-num" aria-hidden="true">4</span><span>做成小圓球<span class="en-h" lang="en">Step 4: Shape little balls</span></span></h3><span class="read-slot"></span></div>
+    <ol class="steps" start="10">
+      <li>把麵粉鋪在桌子上，讓發酵完的麵團去沾麵粉。<span class="en-text" lang="en">Spread flour on the table and roll the risen dough in it.</span></li>
+      <li>先用手把麵團壓到 <b>1 到 1.5 公分</b>厚。<span class="en-text" lang="en">Press the dough with your hands until it is 1 to 1.5 centimeters thick.</span></li>
+      <li>再把麵團變成長方形的形狀。<span class="en-text" lang="en">Shape the dough into a rectangle.</span></li>
+      <li>用刀子把麵團切成一樣大小的正方形。<span class="en-text" lang="en">Use a knife to cut it into squares of the same size.</span></li>
+      <li>把正方形揉成圓形。<b>越大顆的放在越中間，越小顆的放在越外面。</b><span class="en-text" lang="en">Roll each square into a ball. Put the bigger balls in the middle of the tray and the smaller ones around the outside.</span></li>
+    </ol>
+    <div class="pics">
+      <figure><img src="photos/floured-dough.jpg" alt="桌上沾了麵粉的麵團" loading="lazy"><figcaption>沾麵粉 · Coated in flour</figcaption></figure>
+      <figure class="wide"><img src="photos/cutting.jpg" alt="用刀子切壓平的長方形麵團" loading="lazy"><figcaption>用刀子切 · Cutting with a knife</figcaption></figure>
+      <figure><img src="photos/rolled-balls.jpg" alt="烤盤上排好的一顆顆麵團小圓球" loading="lazy"><figcaption>排在烤盤上 · On the baking tray</figcaption></figure>
+    </div>
+    <div class="tray" aria-hidden="true">
+      <svg viewBox="0 0 320 210">
+        <rect x="6" y="6" width="308" height="198" rx="14" fill="var(--crust-soft)" stroke="var(--line)" stroke-width="3"/>
+        <g fill="var(--crust)" fill-opacity=".9">
+          <circle cx="160" cy="105" r="26"/><circle cx="108" cy="105" r="22"/><circle cx="212" cy="105" r="22"/>
+          <circle cx="160" cy="55" r="20"/><circle cx="160" cy="155" r="20"/>
+        </g>
+        <g fill="var(--crust)" fill-opacity=".55">
+          <circle cx="40" cy="40" r="13"/><circle cx="90" cy="36" r="13"/><circle cx="230" cy="36" r="13"/><circle cx="280" cy="40" r="13"/>
+          <circle cx="40" cy="105" r="14"/><circle cx="280" cy="105" r="14"/>
+          <circle cx="40" cy="170" r="13"/><circle cx="90" cy="174" r="13"/><circle cx="230" cy="174" r="13"/><circle cx="280" cy="170" r="13"/>
+        </g>
+        <text x="160" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="var(--on-crust)" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">大 big</text>
+        <text x="40" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="var(--ink)" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">小</text>
+        <text x="280" y="109" text-anchor="middle" font-size="9" font-weight="700" fill="var(--ink)" font-family="sans-serif">small</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h3 class="stage-title"><span class="stage-num" aria-hidden="true">5</span><span>烤麵包<span class="en-h" lang="en">Step 5: Bake</span></span></h3><span class="read-slot"></span></div>
+    <ol class="steps" start="15">
+      <li>放進烤箱烤 <b>10 到 20 分鐘</b>。<span class="en-text" lang="en">Bake in the oven for 10 to 20 minutes.</span></li>
+      <li>再刷上融化的奶油。<span class="en-text" lang="en">Brush melted butter on top.</span></li>
+      <li>再用烤箱的餘溫加熱 <b>2 到 3 分鐘</b>，就可以吃了！<span class="en-text" lang="en">Leave them in the warm oven for 2 to 3 more minutes, and they are ready to eat!</span></li>
+    </ol>
+    <div class="pics">
+      <figure class="wide"><img src="photos/in-oven.jpg" alt="放在烤箱裡正在烤的麵團" loading="lazy"><figcaption>在烤箱裡 · In the oven</figcaption></figure>
+      <figure><img src="photos/baked.jpg" alt="刷了奶油、烤好的金黃色蔓越莓麵包" loading="lazy"><figcaption>烤好了 · All done!</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>吃起來怎麼樣<span class="en-h" lang="en">How Does It Taste?</span></h2><span class="read-slot"></span></div>
+    <p>蔓越莓麵包吃起來很好吃！</p>
+    <p class="en-text" lang="en">The cranberry bread tastes really good!</p>
+    <div class="taste">
+      <svg viewBox="0 0 320 170" aria-hidden="true">
+        <path d="M30 140 Q30 40 160 34 Q290 40 290 140 Z" fill="var(--crust-soft)"/>
+        <path d="M30 140 Q30 40 160 34 Q290 40 290 140" fill="none" stroke="var(--crust)" stroke-width="12" stroke-linecap="round"/>
+        <rect x="30" y="134" width="260" height="10" rx="5" fill="var(--crust-soft)"/>
+        <g fill="var(--berry)"><ellipse cx="110" cy="100" rx="9" ry="6"/><ellipse cx="190" cy="80" rx="8" ry="6"/><ellipse cx="215" cy="118" rx="9" ry="6"/><ellipse cx="145" cy="125" rx="7" ry="5"/></g>
+        <text x="160" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="var(--crust)" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">上面硬硬的 · hard top</text>
+        <text x="160" y="164" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">下面QQ軟軟的 · soft and chewy</text>
+      </svg>
+      <ul>
+        <li><b>上面</b>硬硬的，<b>下面</b> QQ 的、軟軟的。<span class="en-text" lang="en">The top is a little hard, and the bottom is soft and chewy.</span></li>
+        <li>只有<b>蔓越莓</b>的地方甜甜的。<span class="en-text" lang="en">Only the cranberry parts are sweet.</span></li>
+        <li>其他地方香香的，可是沒什麼味道。<span class="en-text" lang="en">The other parts smell nice, but they don't have much taste.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>作者：Shawn · 2026年12月</footer>
+</div>
+<script src="../read-aloud.js?v=2"></script>
+</body>
+</html>
