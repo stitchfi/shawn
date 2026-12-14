@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shawn去香格里拉餐廳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=2">
+<style>
+  /* Buffet page: warm gold like the restaurant lamps, with a chocolate brown accent */
+  :root {
+    --gold: #a86b12;
+    --gold-soft: #fbf0d9;
+    --choco: #6b3a1f;
+    --on-gold: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --gold: #e7ac4c; --gold-soft: #2e2413; --choco: #d9a27a; --on-gold: #1c1406; }
+  }
+
+  .hero {
+    margin: 16px 0 32px; border-radius: 20px; overflow: hidden; background: var(--card);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .hero img { width: 100%; max-height: 420px; object-fit: cover; display: block; }
+  .hero-text { padding: 24px; display: grid; gap: 4px; }
+  .hero h1 { font-size: clamp(28px, 6.5vw, 44px); font-weight: 900; margin: 0; letter-spacing: .02em; text-wrap: balance; }
+  .hero h1 span:not(.en-h) { color: var(--gold); }
+  .hero p { margin: 0; max-width: 62ch; }
+
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 22px; }
+  .block > p { margin: 0 0 4px; max-width: 62ch; }
+  .block b { color: var(--gold); }
+
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: start; }
+  .split img, .split video { width: 100%; border-radius: 14px; display: block; background: var(--gold-soft); }
+  .tall img { aspect-ratio: 4 / 5; object-fit: cover; }
+
+  /* Serve-yourself rice: three little steps */
+  .serve { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .serve li { background: var(--gold-soft); border-radius: 12px; padding: 8px 14px; font-weight: 700; text-align: center; }
+  .serve li .en-text { margin-top: 0; font-weight: 400; }
+  .serve .arrow { background: none; padding: 0; color: var(--gold); font-size: 20px; }
+
+  /* What I ate */
+  .foods { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+  .food { margin: 0; background: var(--gold-soft); border-radius: 14px; overflow: hidden; }
+  .food img, .food svg { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .food figcaption { padding: 8px 10px 10px; font-weight: 700; line-height: 1.35; }
+  .food figcaption .en-text { margin-top: 0; font-weight: 400; font-size: 13px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+  .chips li { background: var(--gold-soft); border-radius: 999px; padding: 4px 14px; font-weight: 700; }
+  .chips li .en-text { display: inline; margin-left: 4px; font-weight: 400; }
+
+  .pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 14px; }
+  .pics figure { margin: 0; }
+  .pics img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: var(--gold-soft); }
+  .pics figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+  .drinks { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 14px; }
+  .drink { margin: 0; text-align: center; width: 120px; }
+  .drink svg { width: 100%; height: auto; display: block; }
+  .drink figcaption { font-weight: 700; font-size: 14px; line-height: 1.35; margin-top: 4px; }
+  .drink figcaption .en-text { margin-top: 0; font-weight: 400; font-size: 12px; }
+
+  .video-note { font-size: 13px; color: var(--muted); margin-top: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="back"><a href="../">← 回到 Shawn 的作品集 <span lang="en">Back to home</span></a></nav>
+
+  <section class="hero">
+    <img src="photos/chocolate-fountain.jpg" alt="香格里拉餐廳的巧克力噴泉，後面有一棵藍色的聖誕樹">
+    <div class="hero-text" data-read>
+      <h1>我去了<span>香格里拉</span>餐廳<span class="en-h" lang="en">My Visit to the Shangri-La Buffet</span></h1>
+      <p>週末我去了香格里拉餐廳。裡面有很多食物，很好吃，我那天吃了很多東西！</p>
+      <p class="en-text" lang="en">Last weekend I went to the Shangri-La restaurant. There was lots of food, it was delicious, and I ate a lot that day!</p>
+      <div class="read-row"><span class="read-slot"></span></div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>什麼是自助餐廳？<span class="en-h" lang="en">What Is a Buffet?</span></h2><span class="read-slot"></span></div>
+    <div class="split">
+      <div>
+        <p>香格里拉餐廳是<b>自助餐廳</b>。你想吃什麼，就要<b>自己去拿</b>，服務生不會幫你送過來。</p>
+        <p class="en-text" lang="en">The Shangri-La restaurant is a buffet. If you want to eat something, you go and get it yourself. The waiters don't bring it to you.</p>
+        <p style="margin-top:12px">像是吃飯的時候：</p>
+        <p class="en-text" lang="en">For example, when I had rice:</p>
+        <ol class="serve">
+          <li>自己盛白飯<span class="en-text" lang="en">Scoop my own rice,</span></li>
+          <li class="arrow" aria-hidden="true">→</li>
+          <li>自己盛肉鬆<span class="en-text" lang="en">add my own meat floss,</span></li>
+          <li class="arrow" aria-hidden="true">→</li>
+          <li>自己盛肉燥<span class="en-text" lang="en">and add my own braised meat sauce.</span></li>
+        </ol>
+      </div>
+      <figure style="margin:0"><img src="photos/rice-bar.jpg" alt="白飯、醃黃瓜、醃蘿蔔和肉鬆，旁邊有兩鍋肉燥" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>透明電梯<span class="en-h" lang="en">The Glass Elevator</span></h2><span class="read-slot"></span></div>
+    <div class="split">
+      <div>
+        <p>餐廳裡面有一個<b>透明電梯</b>！抬頭往上看，可以看到電梯在很高很高的地方上上下下。</p>
+        <p class="en-text" lang="en">The restaurant has a glass elevator! When you look up, you can see it going up and down, very, very high.</p>
+      </div>
+      <figure class="tall" style="margin:0"><img src="photos/glass-elevator.jpg" alt="從餐廳往上看，圓形的大樓中間有一座透明電梯" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>我吃了什麼<span class="en-h" lang="en">What I Ate</span></h2><span class="read-slot"></span></div>
+    <p>我吃了炒飯、蝦餅、空心球，還有壽司和蝦子。我還吃了肉燥飯和肉鬆飯。我覺得很好吃！</p>
+    <p class="en-text" lang="en">I ate fried rice, shrimp crackers, crispy hollow balls, sushi and shrimp. I also had rice with braised meat sauce and rice with meat floss. It was all delicious!</p>
+    <div class="foods">
+      <figure class="food"><img src="photos/fried-rice.jpg" alt="一大盤炒飯" loading="lazy"><figcaption>炒飯<span class="en-text" lang="en">Fried rice</span></figcaption></figure>
+      <figure class="food"><img src="photos/shrimp-crackers.jpg" alt="一鍋金黃色的蝦餅" loading="lazy" style="object-position:12% 60%"><figcaption>蝦餅<span class="en-text" lang="en">Shrimp crackers</span></figcaption></figure>
+      <figure class="food"><img src="photos/panipuri.jpg" alt="銅鍋裡一顆顆圓圓的印度空心油炸球" loading="lazy" style="object-position:50% 75%"><figcaption>空心球<span class="en-text" lang="en">Crispy hollow balls</span></figcaption></figure>
+      <figure class="food">
+        <svg viewBox="0 0 160 160" role="img" aria-label="畫的壽司">
+          <rect width="160" height="160" fill="var(--gold-soft)"/>
+          <ellipse cx="80" cy="112" rx="58" ry="14" fill="#000" opacity=".08"/>
+          <rect x="30" y="78" width="100" height="34" rx="16" fill="#fffdf6" stroke="#e6dcc6" stroke-width="2"/>
+          <g fill="#e6dcc6"><circle cx="48" cy="96" r="2"/><circle cx="62" cy="102" r="2"/><circle cx="80" cy="94" r="2"/><circle cx="98" cy="101" r="2"/><circle cx="112" cy="95" r="2"/></g>
+          <path d="M24 82 Q40 56 80 58 Q122 56 136 80 Q120 90 80 88 Q42 90 24 82 Z" fill="#f07a4a"/>
+          <path d="M44 66 Q60 76 58 86 M68 62 Q82 74 80 87 M94 62 Q106 74 104 86 M116 68 Q126 76 124 83" stroke="#fbd0b8" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <rect x="72" y="70" width="16" height="44" rx="2" fill="#263a2c"/>
+        </svg>
+        <figcaption>壽司<span class="en-text" lang="en">Sushi</span></figcaption>
+      </figure>
+      <figure class="food"><img src="photos/shrimp.jpg" alt="鐵板鮮蝦的牌子，旁邊有魚和牛肉" loading="lazy" style="object-position:80% 40%"><figcaption>蝦子<span class="en-text" lang="en">Shrimp</span></figcaption></figure>
+      <figure class="food"><img src="photos/rice-bar.jpg" alt="肉燥飯的牌子和白飯、肉鬆" loading="lazy" style="object-position:20% 40%"><figcaption>肉燥飯、肉鬆飯<span class="en-text" lang="en">Rice with meat sauce or meat floss</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>巧克力噴泉<span class="en-h" lang="en">The Chocolate Fountain</span></h2><span class="read-slot"></span></div>
+    <div class="split">
+      <div>
+        <p>甜點的地方有<b>巧克力噴泉</b>。巧克力會自己流下來，你可以拿<b>餅乾</b>或是<b>棉花糖</b>去沾它。</p>
+        <p class="en-text" lang="en">In the dessert area there was a chocolate fountain. The chocolate flows down all by itself, and you can dip cookies or marshmallows into it.</p>
+        <div class="pics">
+          <figure><img src="photos/dipping-snacks.jpg" alt="可以沾巧克力的餅乾、棉花糖和巧克力片" loading="lazy"><figcaption>可以沾的餅乾和棉花糖 <span lang="en">· Cookies and marshmallows for dipping</span></figcaption></figure>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <video src="photos/chocolate-fountain.mp4" poster="photos/fountain-poster.jpg" controls muted loop playsinline preload="none" aria-label="巧克力噴泉的影片"></video>
+        <figcaption class="video-note">▶ 按一下看巧克力流下來 <span lang="en">· Tap to watch the chocolate flow</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>還有好多甜點<span class="en-h" lang="en">More Sweet Things</span></h2><span class="read-slot"></span></div>
+    <p>還有綠色跟紫色的葡萄乾，還有起司、香蕉乾和芭樂乾。</p>
+    <p class="en-text" lang="en">There were also green and purple raisins, cheese, dried banana chips and dried guava.</p>
+    <ul class="chips">
+      <li>綠色葡萄乾，<span class="en-text" lang="en">green raisins,</span></li>
+      <li>紫色葡萄乾，<span class="en-text" lang="en">purple raisins,</span></li>
+      <li>起司，<span class="en-text" lang="en">cheese,</span></li>
+      <li>香蕉乾，<span class="en-text" lang="en">banana chips,</span></li>
+      <li>芭樂乾。<span class="en-text" lang="en">and dried guava.</span></li>
+    </ul>
+    <div class="pics">
+      <figure><img src="photos/dried-fruit.jpg" alt="一碗碗的葡萄乾、香蕉乾和其他果乾" loading="lazy"><figcaption>果乾 <span lang="en">· Dried fruit</span></figcaption></figure>
+      <figure><img src="photos/cheese.jpg" alt="果乾旁邊有一盤起司和火腿" loading="lazy" style="object-position:85% 50%"><figcaption>起司 <span lang="en">· Cheese</span></figcaption></figure>
+      <figure><img src="photos/dessert-plate.jpg" alt="盤子裡有小圓燒、巧克力蛋糕和起司蛋糕" loading="lazy"><figcaption>我的甜點盤 <span lang="en">· A plate of desserts</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>喝的和水果<span class="en-h" lang="en">Drinks and Fruit</span></h2><span class="read-slot"></span></div>
+    <p>我先喝了<b>橘子汁</b>，還有<b>牛奶加珍珠加糖粉</b>。我覺得很好喝，因為很甜！我還有吃<b>西瓜</b>。</p>
+    <p class="en-text" lang="en">First I drank orange juice, and then milk with tapioca pearls and powdered sugar. I thought they were really good, because they were so sweet! I also ate watermelon.</p>
+    <div class="drinks" aria-hidden="true">
+      <figure class="drink">
+        <svg viewBox="0 0 120 140">
+          <path d="M28 20 L92 20 L84 128 L36 128 Z" fill="#fff" fill-opacity=".5" stroke="var(--line)" stroke-width="3"/>
+          <path d="M33 46 L87 46 L84 125 L36 125 Z" fill="#f7a21b"/>
+          <circle cx="90" cy="26" r="16" fill="#f7a21b" stroke="#e08a05" stroke-width="3"/>
+          <path d="M90 12 V40 M76 26 H104 M80 16 L100 36 M100 16 L80 36" stroke="#fcd27a" stroke-width="2"/>
+          <rect x="54" y="4" width="6" height="70" rx="3" fill="#e2566f" transform="rotate(12 57 40)"/>
+        </svg>
+        <figcaption>橘子汁<span class="en-text" lang="en">Orange juice</span></figcaption>
+      </figure>
+      <figure class="drink">
+        <svg viewBox="0 0 120 140">
+          <path d="M28 20 L92 20 L84 128 L36 128 Z" fill="#fff" fill-opacity=".5" stroke="var(--line)" stroke-width="3"/>
+          <path d="M32 40 L88 40 L84 125 L36 125 Z" fill="#fbf6ec" stroke="#eadfca" stroke-width="1"/>
+          <g fill="#3a2418"><circle cx="46" cy="116" r="6"/><circle cx="60" cy="118" r="6"/><circle cx="74" cy="116" r="6"/><circle cx="53" cy="106" r="6"/><circle cx="67" cy="106" r="6"/><circle cx="80" cy="106" r="5"/></g>
+          <g fill="#fff"><circle cx="48" cy="36" r="3"/><circle cx="58" cy="33" r="3"/><circle cx="70" cy="36" r="3"/><circle cx="64" cy="31" r="2"/></g>
+          <rect x="62" y="2" width="9" height="110" rx="4" fill="#5aa0e0" transform="rotate(8 66 60)"/>
+        </svg>
+        <figcaption>牛奶加珍珠加糖粉<span class="en-text" lang="en">Milk with pearls and sugar</span></figcaption>
+      </figure>
+      <figure class="drink">
+        <svg viewBox="0 0 120 140">
+          <path d="M14 60 A46 46 0 0 0 106 60 Z" fill="#3e9a4f"/>
+          <path d="M20 60 A40 40 0 0 0 100 60 Z" fill="#f4f1d0"/>
+          <path d="M24 60 A36 36 0 0 0 96 60 Z" fill="#ef4b5f"/>
+          <g fill="#2a1a14"><ellipse cx="42" cy="72" rx="3" ry="4"/><ellipse cx="60" cy="80" rx="3" ry="4"/><ellipse cx="78" cy="72" rx="3" ry="4"/><ellipse cx="51" cy="66" rx="2.5" ry="3.5"/><ellipse cx="69" cy="66" rx="2.5" ry="3.5"/></g>
+        </svg>
+        <figcaption>西瓜<span class="en-text" lang="en">Watermelon</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>為什麼我喜歡香格里拉餐廳<span class="en-h" lang="en">Why I Like the Shangri-La Restaurant</span></h2><span class="read-slot"></span></div>
+    <p>我很喜歡香格里拉餐廳，因為它的食物<b>很好吃</b>！</p>
+    <p class="en-text" lang="en">I really like the Shangri-La restaurant, because the food is so delicious!</p>
+  </section>
+
+  <section class="block">
+    <h2>餐廳裡還有<span class="en-h" lang="en">Other Things at the Buffet</span></h2>
+    <div class="pics">
+      <figure><img src="photos/dessert-table.jpg" alt="擺滿小蛋糕和泡芙的甜點桌" loading="lazy"><figcaption>甜點桌 <span lang="en">· Dessert table</span></figcaption></figure>
+      <figure><img src="photos/pancakes-lava-cake.jpg" alt="手作小圓燒和熔岩巧克力蛋糕" loading="lazy"><figcaption>小圓燒和熔岩蛋糕 <span lang="en">· Pancakes and lava cakes</span></figcaption></figure>
+      <figure><img src="photos/candy-toppings.jpg" alt="軟糖、巧克力豆、小棉花糖和果醬" loading="lazy"><figcaption>糖果 <span lang="en">· Candy toppings</span></figcaption></figure>
+      <figure><img src="photos/ice-cream.jpg" alt="冰櫃裡六種口味的冰淇淋" loading="lazy"><figcaption>冰淇淋 <span lang="en">· Ice cream</span></figcaption></figure>
+      <figure><img src="photos/crabs.jpg" alt="冰上擺著好多種螃蟹" loading="lazy"><figcaption>螃蟹 <span lang="en">· Crabs</span></figcaption></figure>
+      <figure><img src="photos/pizza.jpg" alt="三盤披薩" loading="lazy"><figcaption>披薩 <span lang="en">· Pizza</span></figcaption></figure>
+    </div>
+  </section>
+
+  <footer>作者：Shawn · 2026年12月</footer>
+</div>
+<script src="../read-aloud.js?v=2"></script>
+</body>
+</html>
