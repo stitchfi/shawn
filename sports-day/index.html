@@ -90,6 +90,21 @@
 
   .baton { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
   .baton svg { width: 100%; max-width: 520px; height: auto; }
+
+  /* Floating dance-music button */
+  .music {
+    position: fixed; z-index: 20; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px 10px 12px; border-radius: 999px;
+    border: 2px solid var(--track-ink); background: var(--track); color: var(--track-ink);
+    font: 700 15px/1.2 var(--font); box-shadow: var(--shadow); cursor: pointer;
+  }
+  .music:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .music .note { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(255,255,255,.22); font-size: 15px; }
+  .music.playing .note { animation: bob .6s ease-in-out infinite alternate; }
+  .music .en { font-weight: 400; opacity: .85; }
+  @keyframes bob { to { transform: translateY(-3px) rotate(-8deg); } }
+  @media (prefers-reduced-motion: reduce) { .music.playing .note { animation: none; } }
+  footer { padding-bottom: 70px; }
 </style>
 </head>
 <body>
@@ -258,8 +273,73 @@
       label.textContent = speed === 2 ? '2 倍速：節拍好快！' : '1 倍速：變慢了，很簡單！';
       document.getElementById('beat-label-en').textContent = speed === 2 ? '2x speed: the beat is so fast!' : '1x speed: slower now, so easy!';
       start();
+      document.dispatchEvent(new CustomEvent('dance-speed', { detail: speed }));
     }));
     start();
+  })();
+</script>
+
+<audio id="dance-music" src="audio/dance-music.m4a" loop preload="auto"></audio>
+<button class="music" id="music-btn" type="button" aria-pressed="false">
+  <span class="note" aria-hidden="true">♪</span><span id="music-label">播放跳舞音樂 <span class="en" lang="en">Play music</span></span>
+</button>
+<script>
+  /* Dance music: try to start on load; browsers that block sound start it on the first tap.
+     It pauses while a read-aloud button is talking, then comes back. */
+  (function () {
+    const audio = document.getElementById('dance-music');
+    const btn = document.getElementById('music-btn');
+    const label = document.getElementById('music-label');
+    const synth = window.speechSynthesis;
+    let userPaused = false, waitTimer = null;
+    audio.volume = 0.6;
+
+    function show(playing) {
+      btn.classList.toggle('playing', playing);
+      btn.setAttribute('aria-pressed', String(playing));
+      label.innerHTML = playing
+        ? '暫停音樂 <span class="en" lang="en">Pause music</span>'
+        : '播放跳舞音樂 <span class="en" lang="en">Play music</span>';
+    }
+    audio.addEventListener('play', () => show(true));
+    audio.addEventListener('pause', () => show(false));
+
+    function tryPlay() { return audio.play().catch(() => {}); }
+
+    btn.addEventListener('click', () => {
+      if (audio.paused) { userPaused = false; tryPlay(); }
+      else { userPaused = true; audio.pause(); }
+    });
+
+    // Speech and music together are too noisy: pause for read-aloud, resume when it ends.
+    function pauseForSpeech() {
+      if (audio.paused) return;
+      audio.pause();
+      clearInterval(waitTimer);
+      waitTimer = setInterval(() => {
+        if (synth && (synth.speaking || synth.pending)) return;
+        clearInterval(waitTimer); waitTimer = null;
+        if (!userPaused) tryPlay();
+      }, 600);
+    }
+
+    // First tap anywhere starts the music if the browser blocked autoplay.
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('.read-btn')) { setTimeout(pauseForSpeech, 50); return; }
+      if (e.target.closest('#music-btn')) return;
+      if (audio.paused && !userPaused && !waitTimer) tryPlay();
+    }, true);
+    document.addEventListener('keydown', (e) => {
+      if (e.target.closest && e.target.closest('.read-btn') && (e.key === 'Enter' || e.key === ' ')) setTimeout(pauseForSpeech, 50);
+    }, true);
+
+    // The 2x / 1x practice buttons also change the music speed, like practising at home.
+    document.addEventListener('dance-speed', (e) => {
+      audio.playbackRate = e.detail;
+      if (audio.paused && !userPaused) tryPlay();
+    });
+
+    tryPlay();
   })();
 </script>
 <script src="../read-aloud.js?v=2"></script>
