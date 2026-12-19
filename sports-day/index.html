@@ -91,6 +91,15 @@
   .baton { display: flex; align-items: center; gap: 12px; margin-top: 14px; flex-wrap: wrap; }
   .baton svg { width: 100%; max-width: 520px; height: auto; }
 
+  .ready { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-top: 6px; }
+  .ready-item { display: flex; align-items: center; gap: 14px; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  .ready-item svg { width: 72px; height: 72px; flex: none; }
+  .ready-item p { font-size: 17px; }
+  .block b { color: var(--track); }
+  .award { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+  .award svg { width: 100px; height: auto; flex: none; }
+  .award > div { flex: 1 1 240px; }
+
   /* Floating dance-music button */
   .music {
     position: fixed; z-index: 20; right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom));
@@ -113,24 +122,60 @@
 
   <section class="hero" data-read>
     <h1>Shawn的運動會<span class="en-h" lang="en">Shawn's Sports Day</span></h1>
-    <p>今年運動會，我要跳舞，還有接力賽！</p>
-    <p class="en-text" lang="en">At this year's sports day, I will dance and run in a relay race!</p>
+    <p>今年運動會，我要跳舞！我們班的折返跑接力賽得了第二名，運動會那天還要上司令台領獎！</p>
+    <p class="en-text" lang="en">At this year's sports day, I will dance! Our class came in second in the shuttle relay race, and on sports day we will go up on the stage to get our prize!</p>
     <div class="read-row"><span class="read-slot"></span></div>
   </section>
 
   <section class="block order" data-read>
-    <div class="heading-row"><h2>運動會的順序<span class="en-h" lang="en">The Order</span></h2><span class="read-slot"></span></div>
-    <p>跳舞和接力賽是分開的兩個項目。先跳舞，再比接力賽。</p>
-    <p class="en-text" lang="en">The dance and the relay race are two separate events. First we dance, then we run the relay.</p>
+    <div class="heading-row"><h2>運動會的時間表<span class="en-h" lang="en">The Timeline</span></h2><span class="read-slot"></span></div>
+    <p>跳舞和接力賽是分開的。折返跑接力賽在運動會的前兩個禮拜就比完了。運動會當天，我們要跳舞，還要去司令台上面領獎。</p>
+    <p class="en-text" lang="en">The dance and the relay race are separate. The shuttle relay race was held two weeks before sports day. On sports day, we will dance and go up on the stage to get our prize.</p>
     <ol class="order-list">
-      <li><a href="#dance"><span class="num">1</span><span>先跳舞<span class="en-text" lang="en">Dance first</span></span></a></li>
+      <li><a href="#relay"><span class="num">1</span><span>前兩個禮拜：接力賽<span class="en-text" lang="en">Two weeks before: relay race</span></span></a></li>
       <li aria-hidden="true" class="arrow">→</li>
-      <li><a href="#relay"><span class="num">2</span><span>再比接力賽<span class="en-text" lang="en">Then the relay</span></span></a></li>
+      <li><a href="#dance"><span class="num">2</span><span>運動會當天：跳舞<span class="en-text" lang="en">Sports day: dance</span></span></a></li>
+      <li aria-hidden="true" class="arrow">→</li>
+      <li><a href="#award"><span class="num">3</span><span>上司令台領獎<span class="en-text" lang="en">Get our prize on stage</span></span></a></li>
     </ol>
   </section>
 
+  <section class="block" id="ready" data-read>
+    <div class="heading-row"><h2>運動會那天要注意<span class="en-h" lang="en">Getting Ready for Sports Day</span></h2><span class="read-slot"></span></div>
+    <div class="ready">
+      <div class="ready-item">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="44" fill="var(--card)" stroke="var(--track)" stroke-width="6"/>
+          <g stroke="var(--muted)" stroke-width="3" stroke-linecap="round">
+            <path d="M50 12 V19 M88 50 H81 M50 88 V81 M12 50 H19"/>
+          </g>
+          <!-- 7:45: hour hand between 7 and 8, minute hand on 9 -->
+          <path d="M50 50 L36.3 72.5" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M50 50 L18 50" stroke="var(--track)" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="50" r="4" fill="var(--ink)"/>
+        </svg>
+        <p><b>七點四十五分以前</b>要到學校。<span class="en-text" lang="en">We have to be at school before 7:45.</span></p>
+      </div>
+      <div class="ready-item">
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <rect x="22" y="28" width="56" height="62" rx="14" fill="#3f7fc4"/>
+          <path d="M38 28 V20 Q50 10 62 20 V28" stroke="#2c5f96" stroke-width="6" fill="none"/>
+          <rect x="30" y="56" width="40" height="22" rx="6" fill="#2c5f96"/>
+          <!-- a book with a cross: no textbooks -->
+          <g transform="translate(58 6)">
+            <rect x="0" y="0" width="30" height="36" rx="3" fill="#f2c14e" stroke="#c99a26" stroke-width="2"/>
+            <path d="M6 8 H24 M6 14 H24" stroke="#c99a26" stroke-width="2"/>
+            <circle cx="15" cy="18" r="17" fill="none" stroke="#d8343a" stroke-width="4"/>
+            <path d="M3 30 L27 6" stroke="#d8343a" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <p>書包裡<b>不用放課本</b>。<span class="en-text" lang="en">We don't need to put textbooks in our backpacks.</span></p>
+      </div>
+    </div>
+  </section>
+
   <div class="part" id="dance">
-    <p class="part-label"><span class="num">1</span><span>第一個項目：跳舞<span class="en-h" lang="en">Event 1: Dance</span></span></p>
+    <p class="part-label"><span>運動會當天：跳舞<span class="en-h" lang="en">On Sports Day: Dance</span></span></p>
 
   <section class="block" data-read>
     <div class="heading-row"><h2>運動會要跳的舞<span class="en-h" lang="en">Our Sports Day Dance</span></h2><span class="read-slot"></span></div>
@@ -174,7 +219,7 @@
   </div>
 
   <div class="part" id="relay">
-    <p class="part-label"><span class="num">2</span><span>第二個項目：接力賽<span class="en-h" lang="en">Event 2: Relay Race</span></span></p>
+    <p class="part-label"><span>運動會前兩個禮拜：接力賽<span class="en-h" lang="en">Two Weeks Before: Relay Race</span></span></p>
 
   <section class="block" data-read>
     <div class="heading-row"><h2>什麼是接力賽<span class="en-h" lang="en">What Is a Relay Race?</span></h2><span class="read-slot"></span></div>
@@ -186,8 +231,8 @@
 
   <section class="block" data-read>
     <div class="heading-row"><h2>在體育課練習接力賽<span class="en-h" lang="en">Relay Practice in PE Class</span></h2><span class="read-slot"></span></div>
-    <p>運動會有接力賽，所以在體育課的時候，我們都要練習接力賽。</p>
-    <p class="en-text" lang="en">There is a relay race at sports day, so we all practice it in PE class.</p>
+    <p>我們班要比接力賽，所以在體育課的時候，我們都要練習接力賽。</p>
+    <p class="en-text" lang="en">Our class had a relay race, so we all practiced it in PE class.</p>
     <p>可是有一個跑最快的同學，運動會那天沒有要來。</p>
     <p class="en-text" lang="en">But one of our fastest runners won't be coming on sports day.</p>
     <p>我們的接力賽是<b>折返跑</b>：先跑到三角錐那裡，繞過三角錐再跑回來，然後把棒子傳給下一個人。</p>
@@ -245,9 +290,28 @@
       </svg>
     </div>
   </section>
+
+  <section class="block" id="award" data-read>
+    <div class="heading-row"><h2>我們班得了第二名！<span class="en-h" lang="en">Our Class Came in Second!</span></h2><span class="read-slot"></span></div>
+    <div class="award">
+      <svg viewBox="0 0 120 150" aria-hidden="true">
+        <path d="M38 0 L56 58 L66 58 L48 0 Z" fill="#3f7fc4"/>
+        <path d="M82 0 L64 58 L54 58 L72 0 Z" fill="#d8343a"/>
+        <circle cx="60" cy="98" r="44" fill="#b9c2cb"/>
+        <circle cx="60" cy="98" r="35" fill="#dfe5ea" stroke="#9aa5b0" stroke-width="3"/>
+        <text x="60" y="114" text-anchor="middle" font-size="46" font-weight="900" fill="#5b6672" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">2</text>
+      </svg>
+      <div>
+        <p>折返跑接力賽是在運動會的<b>前兩個禮拜</b>比的。我們班得了<b>第二名</b>！</p>
+        <p class="en-text" lang="en">The shuttle relay race was held two weeks before sports day. Our class came in second place!</p>
+        <p>運動會當天，我們才去<b>司令台</b>上面領獎。</p>
+        <p class="en-text" lang="en">Then on sports day, we will go up on the stage to get our prize.</p>
+      </div>
+    </div>
+  </section>
   </div>
 
-  <footer>作者：Shawn · 2026年11月</footer>
+  <footer>作者：Shawn · 2026年11月，12月更新</footer>
 </div>
 
 <script>
@@ -279,7 +343,7 @@
   })();
 </script>
 
-<audio id="dance-music" src="audio/dance-music.m4a" loop preload="auto"></audio>
+<audio id="dance-music" src="audio/dance-music.m4a?v=2" loop preload="auto"></audio>
 <button class="music" id="music-btn" type="button" aria-pressed="false">
   <span class="note" aria-hidden="true">♪</span><span id="music-label">播放跳舞音樂 <span class="en" lang="en">Play music</span></span>
 </button>
@@ -292,7 +356,7 @@
     const label = document.getElementById('music-label');
     const synth = window.speechSynthesis;
     let userPaused = false, waitTimer = null;
-    audio.volume = 0.6;
+    audio.volume = 1;
 
     function show(playing) {
       btn.classList.toggle('playing', playing);
