@@ -61,3 +61,7 @@ h1 .en-h { font-size: .42em; letter-spacing: .02em; }
 .heading-row h2 { margin: 0; }
 
 footer { text-align: center; color: var(--muted); padding-block: 8px 48px; font-size: 14px; }
+
+/* Full date each page was made, under the back link */
+.page-date { margin: 6px 0 0; font-size: 14px; font-weight: 700; color: var(--muted); }
+.page-date [lang="en"] { font-weight: 400; margin-left: 6px; }
