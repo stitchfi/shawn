@@ -110,6 +110,11 @@
   .dance-day .time.star { background: #f2c14e; color: #5a3d00; }
   .dance-day li > span:last-child { font-size: 17px; }
   .dance-day b { color: var(--track); }
+  .dash { margin-top: 14px; }
+  .dash svg { width: 100%; max-width: 560px; height: auto; display: block; }
+  .dance-day .time.tent { background: var(--track); }
+  .dance-day .time.rain { background: #5b7fa6; }
+  .happy p { font-size: 19px; }
   .award { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
   .award svg { width: 100px; height: auto; flex: none; }
   .award > div { flex: 1 1 240px; }
@@ -150,7 +155,9 @@
       <li aria-hidden="true" class="arrow">→</li>
       <li><a href="#dance"><span class="num">2</span><span>運動會當天：跳舞<span class="en-text" lang="en">Sports day: dance</span></span></a></li>
       <li aria-hidden="true" class="arrow">→</li>
-      <li><a href="#award"><span class="num">3</span><span>上司令台領獎<span class="en-text" lang="en">Get our prize on stage</span></span></a></li>
+      <li><a href="#after"><span class="num">3</span><span>跑60公尺、看展覽<span class="en-text" lang="en">60 m run and art show</span></span></a></li>
+      <li aria-hidden="true" class="arrow">→</li>
+      <li><a href="#award"><span class="num">4</span><span>上司令台領獎<span class="en-text" lang="en">Get our prize on stage</span></span></a></li>
     </ol>
   </section>
 
@@ -269,6 +276,93 @@
         <span><span>換我們跳舞了！我跳舞的時候<b>很專心</b>。</span><span class="en-text" lang="en">Then it was our turn! I was really focused while I was dancing.</span></span>
       </li>
     </ol>
+  </section>
+
+  </div>
+
+  <div class="part" id="after">
+    <p class="part-label"><span>運動會當天：跳完舞以後<span class="en-h" lang="en">On Sports Day: After the Dance</span></span></p>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>跑60公尺<span class="en-h" lang="en">The 60-Meter Run</span></h2><span class="read-slot"></span></div>
+    <p>接下來，大家去跑<b>60公尺</b>。我們分成很多組，一組有四、五個人站在跑道上。老師<b>吹哨子</b>的時候，我們就開始跑！</p>
+    <p class="en-text" lang="en">Next, everyone ran 60 meters. We were split into lots of groups, with four or five kids in each group standing on the track. When the teacher blew the whistle, we started running!</p>
+    <p>跑完以後，會領到一張<b>券</b>。</p>
+    <p class="en-text" lang="en">After running, we each got a ticket.</p>
+    <div class="dash" aria-hidden="true">
+      <svg viewBox="0 0 480 170">
+        <rect x="0" y="20" width="480" height="140" rx="10" fill="var(--track)"/>
+        <g stroke="#ffffff" stroke-opacity=".7" stroke-width="2"><path d="M0 48 H480 M0 76 H480 M0 104 H480 M0 132 H480"/></g>
+        <path d="M40 20 V160" stroke="#ffffff" stroke-width="4"/>
+        <g fill="#ffffff"><rect x="440" y="20" width="8" height="140"/></g>
+        <g fill="#23262b"><rect x="440" y="20" width="8" height="10"/><rect x="440" y="40" width="8" height="10"/><rect x="440" y="60" width="8" height="10"/><rect x="440" y="80" width="8" height="10"/><rect x="440" y="100" width="8" height="10"/><rect x="440" y="120" width="8" height="10"/><rect x="440" y="140" width="8" height="10"/></g>
+        <g stroke-width="4" stroke-linecap="round" fill="none">
+          <g transform="translate(120 22)" stroke="#ffffff"><circle cx="0" cy="6" r="5" fill="#ffffff" stroke="none"/><path d="M0 11 L-4 19 L-11 24 M-4 19 L5 24 M0 13 L8 16 M0 13 L-8 16"/></g>
+          <g transform="translate(150 50)" stroke="#ffe08a"><circle cx="0" cy="6" r="5" fill="#ffe08a" stroke="none"/><path d="M0 11 L-4 19 L-11 24 M-4 19 L5 24 M0 13 L8 16 M0 13 L-8 16"/></g>
+          <g transform="translate(110 78)" stroke="#ffffff"><circle cx="0" cy="6" r="5" fill="#ffffff" stroke="none"/><path d="M0 11 L-4 19 L-11 24 M-4 19 L5 24 M0 13 L8 16 M0 13 L-8 16"/></g>
+          <g transform="translate(140 106)" stroke="#ffffff"><circle cx="0" cy="6" r="5" fill="#ffffff" stroke="none"/><path d="M0 11 L-4 19 L-11 24 M-4 19 L5 24 M0 13 L8 16 M0 13 L-8 16"/></g>
+          <g transform="translate(125 134)" stroke="#ffffff"><circle cx="0" cy="6" r="5" fill="#ffffff" stroke="none"/><path d="M0 11 L-4 19 L-11 24 M-4 19 L5 24 M0 13 L8 16 M0 13 L-8 16"/></g>
+        </g>
+        <g fill="var(--muted)" font-size="13" font-weight="700" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">
+          <text x="40" y="14" text-anchor="middle">起點 Start</text>
+          <text x="444" y="14" text-anchor="middle">終點 Finish</text>
+          <text x="240" y="14" text-anchor="middle">60 公尺 · 60 m</text>
+        </g>
+        <!-- whistle -->
+        <g transform="translate(14 112)">
+          <rect x="0" y="0" width="22" height="14" rx="7" fill="#f2c14e" stroke="#c99a26" stroke-width="2"/>
+          <path d="M-2 -6 L-8 -12 M2 -9 L0 -16 M7 -8 L10 -15" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>吃點心，可是下雨了<span class="en-h" lang="en">Snack Time, Then Rain</span></h2><span class="read-slot"></span></div>
+    <ol class="dance-day">
+      <li>
+        <span class="time tent" aria-hidden="true">
+          <svg viewBox="0 0 30 20" width="30" height="20"><path d="M2 18 L15 3 L28 18 Z" fill="#ffffff"/><path d="M15 3 V18" stroke="var(--track)" stroke-width="2"/></svg>
+        </span>
+        <span><span>然後我們回到自己的<b>帳篷</b>，開始吃點心。</span><span class="en-text" lang="en">Then we went back to our own tent and started eating our snacks.</span></span>
+      </li>
+      <li>
+        <span class="time rain" aria-hidden="true">
+          <svg viewBox="0 0 30 22" width="30" height="22"><path d="M8 12 a5 5 0 0 1 1-9.8 a7 7 0 0 1 13 2 a4 4 0 0 1 0 7.8 Z" fill="#ffffff"/><path d="M9 15 L7 20 M15 15 L13 20 M21 15 L19 20" stroke="#cfe0f2" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <span><span>本來還要去玩<b>趣味競賽</b>，可是因為<b>下雨</b>了，所以趣味競賽取消了。</span><span class="en-text" lang="en">We were also going to play fun games, but it rained, so the fun games were cancelled.</span></span>
+      </li>
+    </ol>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>去二樓看展覽<span class="en-h" lang="en">The Art Show Upstairs</span></h2><span class="read-slot"></span></div>
+    <div class="award">
+      <svg viewBox="0 0 120 110" aria-hidden="true">
+        <rect x="6" y="6" width="64" height="52" rx="3" fill="#c99a26"/>
+        <rect x="12" y="12" width="52" height="40" fill="#fffdf6"/>
+        <circle cx="38" cy="26" r="7" fill="#f2c14e"/>
+        <path d="M12 52 L28 36 L40 46 L50 38 L64 52 Z" fill="#7cc4a4"/>
+        <rect x="52" y="50" width="62" height="54" rx="3" fill="#8a5a2b"/>
+        <rect x="58" y="56" width="50" height="42" fill="#fffdf6"/>
+        <circle cx="83" cy="70" r="8" fill="none" stroke="var(--ink)" stroke-width="2.5"/>
+        <path d="M80 69 h0.1 M86 69 h0.1" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/>
+        <path d="M79 73 Q83 76 87 73" stroke="var(--ink)" stroke-width="2" fill="none" stroke-linecap="round"/>
+        <path d="M83 78 V90 M76 83 H90 M83 90 L78 96 M83 90 L88 96" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <p>接下來，老師帶大家去<b>二樓</b>看展覽。</p>
+        <p class="en-text" lang="en">Next, our teacher took everyone to the second floor to see an art show.</p>
+        <p>我有看到<b>我的畫</b>，還有看到<b>同學畫的我</b>！</p>
+        <p class="en-text" lang="en">I saw my own painting, and I also saw a picture that a classmate drew of me!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block happy" data-read>
+    <div class="heading-row"><h2>我覺得很開心<span class="en-h" lang="en">I Felt So Happy</span></h2><span class="read-slot"></span></div>
+    <p>運動會完，我覺得<b>很開心</b>，因為很好玩！</p>
+    <p class="en-text" lang="en">After sports day, I felt really happy, because it was so much fun!</p>
   </section>
 
   </div>
