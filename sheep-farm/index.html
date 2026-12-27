@@ -64,6 +64,16 @@
   .warn .en-text { color: #7a5a1a; }
   @media (prefers-color-scheme: dark) { .warn { background: #3a2c0f; color: #ffe3a3; } .warn .en-text { color: #e8c98a; } }
 
+  .areas { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
+  .areas a { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-weight: 900; font-size: 17px; border: 2px solid var(--line); border-radius: 14px; padding: 6px 14px 6px 8px; }
+  .areas a:hover { border-color: var(--grass); }
+  .areas .en-text { display: inline; margin: 0 0 0 4px; font-size: 13px; }
+  .areas .arrow { color: var(--muted); font-weight: 900; }
+  .areas .n, .area-tag { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--grass); color: var(--on-grass); font-weight: 900; font-size: 15px; flex: none; }
+  .area { border-left: 6px solid var(--grass); scroll-margin-top: 16px; }
+  .area h2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+  .area h2 .en-h { flex-basis: 100%; }
+  .sub { margin: 22px 0 10px; padding-top: 16px; border-top: 1px dashed var(--line); font-size: 19px; }
   .how { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
   .how li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; }
   .how .n { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--grass); color: var(--on-grass); font-weight: 900; }
@@ -133,9 +143,9 @@
   </section>
 
   <section class="block" data-read>
-    <div class="heading-row"><h2>下雨天去二樓餵羊<span class="en-h" lang="en">Feeding Goats on a Rainy Day</span></h2><span class="read-slot"></span></div>
-    <p>喝完以後，我們出去外面，去<b>二樓</b>餵羊。</p>
-    <p class="en-text" lang="en">After that, we went outside and up to the second floor to feed the goats.</p>
+    <div class="heading-row"><h2>下雨天去二樓<span class="en-h" lang="en">Up to the Second Floor on a Rainy Day</span></h2><span class="read-slot"></span></div>
+    <p>喝完以後，我們出去外面，去<b>二樓</b>看羊、餵羊。</p>
+    <p class="en-text" lang="en">After that, we went outside and up to the second floor to see and feed the goats.</p>
     <div class="change">
       <div>
         <h3>原本<span class="en-text" lang="en">The usual way</span></h3>
@@ -152,62 +162,28 @@
         </ul>
       </div>
     </div>
+    <ol class="areas" aria-label="三個區">
+      <li><a href="#baby"><span class="n">1</span>小羊區<span class="en-text" lang="en">Baby goats</span></a></li>
+      <li aria-hidden="true" class="arrow">→</li>
+      <li><a href="#medium"><span class="n">2</span>中羊<span class="en-text" lang="en">Medium goats</span></a></li>
+      <li aria-hidden="true" class="arrow">→</li>
+      <li><a href="#big"><span class="n">3</span>餵大羊<span class="en-text" lang="en">Feeding big goats</span></a></li>
+    </ol>
+  </section>
+
+  <section class="block area" id="baby" data-read>
+    <div class="heading-row"><h2><span class="area-tag">1</span>小羊區<span class="en-h" lang="en">The Baby Goat Area</span></h2><span class="read-slot"></span></div>
+    <p>前面有<b>三區</b>小羊。牠們不吃草，牠們吃<b>飼料</b>。</p>
+    <p class="en-text" lang="en">At the front there were three pens of baby goats. They don't eat grass. They eat goat feed.</p>
+    <p>小羊<b>不能餵</b>，因為牠們太小了。</p>
+    <p class="en-text" lang="en">You can't feed the baby goats, because they are too small.</p>
     <div class="pics">
-      <figure><img src="photos/reaching-grass.jpg" alt="好幾隻大羊站起來伸長脖子吃草" loading="lazy"><figcaption>大羊伸長脖子吃草 <span lang="en">· Big goats stretching for the grass</span></figcaption></figure>
-      <figure><img src="photos/eating-grass.jpg" alt="一隻羊在欄杆邊咬著綠色的草" loading="lazy"><figcaption>咬到草了 <span lang="en">· Got the grass!</span></figcaption></figure>
+      <figure><img src="photos/kids-eating-feed.jpg" alt="小羊從欄杆下面低頭吃羊飼料" loading="lazy"><figcaption>小羊在吃飼料 <span lang="en">· Baby goats eating feed</span></figcaption></figure>
+      <figure><img src="photos/toggenburg-goats.jpg" alt="吐根堡羊的牌子，下面的小羊低頭在吃東西" loading="lazy"><figcaption>吐根堡小羊 <span lang="en">· Baby Toggenburg goats</span></figcaption></figure>
+      <figure><img src="photos/small-medium-big.jpg" alt="最前面是小羊，後面是中羊，再更後面是大羊" loading="lazy"><figcaption>前面是小羊，後面是中羊，再更後面是大羊 <span lang="en">· Baby goats in front, medium goats behind them, big goats at the back</span></figcaption></figure>
     </div>
-  </section>
 
-  <section class="block" data-read>
-    <div class="heading-row"><h2>大羊和小羊<span class="en-h" lang="en">Big Goats and Baby Goats</span></h2><span class="read-slot"></span></div>
-    <div class="goats">
-      <div class="goat-card yes">
-        <img src="photos/goat-pen.jpg" alt="羊圈裡好多隻大羊" loading="lazy">
-        <div class="body">
-          <span class="verdict">可以餵<span class="en-text" lang="en">OK to feed</span></span>
-          <p><b>大羊</b>可以餵，因為牠們夠大。</p>
-          <p class="en-text" lang="en">You can feed the big goats, because they are big enough.</p>
-        </div>
-      </div>
-      <div class="goat-card no">
-        <img src="photos/kids-eating-feed.jpg" alt="小羊從欄杆下面低頭吃羊飼料" loading="lazy">
-        <div class="body">
-          <span class="verdict">不能餵<span class="en-text" lang="en">Don't feed</span></span>
-          <p><b>小羊</b>不能餵，因為牠們太小了，要吃<b>羊飼料</b>。</p>
-          <p class="en-text" lang="en">You can't feed the baby goats, because they are too small. They need to eat goat feed.</p>
-          <p>前面有<b>三區</b>小羊，牠們不吃草，牠們吃飼料。</p>
-          <p class="en-text" lang="en">There were three pens of baby goats at the front. They don't eat grass. They eat goat feed.</p>
-        </div>
-      </div>
-    </div>
-    <div class="warn">
-      <svg viewBox="0 0 60 60" aria-hidden="true">
-        <path d="M30 4 L57 52 H3 Z" fill="#f2c14e" stroke="#c99a26" stroke-width="3" stroke-linejoin="round"/>
-        <!-- a hand -->
-        <path d="M22 46 V32 Q22 29 24.5 29 Q27 29 27 32 V38 M27 37 V28 Q27 25 29.5 25 Q32 25 32 28 V37 M32 36 V29 Q32 26.5 34.5 26.5 Q37 26.5 37 29 V38 Q37 46 30 46 Z" fill="#fff" stroke="#5a3d00" stroke-width="2" stroke-linejoin="round"/>
-      </svg>
-      <div>
-        <p>餵大羊的時候要小心，不要讓你的<b>手被咬到</b>！</p>
-        <p class="en-text" lang="en">When you feed the big goats, be careful not to let them bite your hand!</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" data-read>
-    <div class="heading-row"><h2>懷孕的羊<span class="en-h" lang="en">A Mother Goat with a Baby Inside</span></h2><span class="read-slot"></span></div>
-    <div class="split">
-      <figure style="margin:0"><img src="photos/big-goat.jpg" alt="一隻肚子很大的白色羊" loading="lazy"></figure>
-      <div>
-        <p>有一隻<b>白色</b>的羊懷孕了。</p>
-        <p class="en-text" lang="en">One white goat was pregnant.</p>
-        <p>因為牠的<b>肚子很大</b>，所以才知道牠懷孕了。牠的肚子裡面住著一隻<b>小寶寶</b>！</p>
-        <p class="en-text" lang="en">We could tell because her belly was really big. There is a baby goat living inside her tummy!</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" data-read>
-    <div class="heading-row"><h2>怎麼摸小羊<span class="en-h" lang="en">How to Pet a Baby Goat</span></h2><span class="read-slot"></span></div>
+    <h3 class="sub">怎麼摸小羊<span class="en-h" lang="en">How to Pet a Baby Goat</span></h3>
     <ol class="how">
       <li><span class="n" aria-hidden="true">1</span><span>先說「<b>咩咩咩</b>」。<span class="en-text" lang="en">First, say "baa baa baa."</span></span></li>
       <li><span class="n" aria-hidden="true">2</span><span>要讓牠的眼睛<b>一直看著你</b>，你才能摸牠。<span class="en-text" lang="en">Wait until it keeps looking at you. Then you can pet it.</span></span></li>
@@ -233,6 +209,47 @@
         <text x="236" y="56" font-size="13" font-weight="700" fill="var(--muted)" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">往後摸</text>
         <text x="236" y="72" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="sans-serif">front to back</text>
       </svg>
+    </div>
+  </section>
+
+  <section class="block area" id="medium" data-read>
+    <div class="heading-row"><h2><span class="area-tag">2</span>中羊<span class="en-h" lang="en">Medium Goats</span></h2><span class="read-slot"></span></div>
+    <p>小羊後面是<b>中羊</b>。</p>
+    <p class="en-text" lang="en">Behind the baby goats were the medium-sized goats.</p>
+    <div class="pics">
+      <figure><img src="photos/goats-at-fence.jpg" alt="中羊站在欄杆邊" loading="lazy"><figcaption>中羊 <span lang="en">· Medium-sized goats</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block area" id="big" data-read>
+    <div class="heading-row"><h2><span class="area-tag">3</span>餵大羊<span class="en-h" lang="en">Feeding the Big Goats</span></h2><span class="read-slot"></span></div>
+    <p><b>大羊</b>可以餵，因為牠們夠大。</p>
+    <p class="en-text" lang="en">You can feed the big goats, because they are big enough.</p>
+    <div class="pics">
+      <figure><img src="photos/reaching-grass.jpg" alt="好幾隻大羊站起來伸長脖子吃草" loading="lazy"><figcaption>大羊伸長脖子吃草 <span lang="en">· Big goats stretching for the grass</span></figcaption></figure>
+      <figure><img src="photos/goat-pen.jpg" alt="羊圈裡好多隻大羊" loading="lazy"><figcaption>羊圈裡的大羊 <span lang="en">· Big goats in the pen</span></figcaption></figure>
+    </div>
+    <div class="warn">
+      <svg viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M30 4 L57 52 H3 Z" fill="#f2c14e" stroke="#c99a26" stroke-width="3" stroke-linejoin="round"/>
+        <!-- a hand -->
+        <path d="M22 46 V32 Q22 29 24.5 29 Q27 29 27 32 V38 M27 37 V28 Q27 25 29.5 25 Q32 25 32 28 V37 M32 36 V29 Q32 26.5 34.5 26.5 Q37 26.5 37 29 V38 Q37 46 30 46 Z" fill="#fff" stroke="#5a3d00" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <p>餵大羊的時候要小心，不要讓你的<b>手被咬到</b>！</p>
+        <p class="en-text" lang="en">When you feed the big goats, be careful not to let them bite your hand!</p>
+      </div>
+    </div>
+
+    <h3 class="sub">懷孕的羊<span class="en-h" lang="en">A Mother Goat with a Baby Inside</span></h3>
+    <div class="split">
+      <figure style="margin:0"><img src="photos/big-goat.jpg" alt="一隻肚子很大的白色羊" loading="lazy"></figure>
+      <div>
+        <p>有一隻<b>白色</b>的羊懷孕了。</p>
+        <p class="en-text" lang="en">One white goat was pregnant.</p>
+        <p>因為牠的<b>肚子很大</b>，所以才知道牠懷孕了。牠的肚子裡面住著一隻<b>小寶寶</b>！</p>
+        <p class="en-text" lang="en">We could tell because her belly was really big. There is a baby goat living inside her tummy!</p>
+      </div>
     </div>
   </section>
 
@@ -268,14 +285,6 @@
     </div>
   </section>
 
-  <section class="block">
-    <h2>牧場裡還有<span class="en-h" lang="en">More from the Farm</span></h2>
-    <div class="pics">
-      <figure><img src="photos/small-medium-big.jpg" alt="最前面是小羊，後面是中羊，再更後面是大羊" loading="lazy"><figcaption>前面是小羊，後面是中羊，再更後面是大羊 <span lang="en">· Baby goats in front, medium goats behind them, big goats at the back</span></figcaption></figure>
-      <figure><img src="photos/toggenburg-goats.jpg" alt="吐根堡羊的牌子，下面的小羊低頭在吃東西" loading="lazy"><figcaption>吐根堡小羊 <span lang="en">· Baby Toggenburg goats</span></figcaption></figure>
-      <figure><img src="photos/goats-at-fence.jpg" alt="中羊站在欄杆邊" loading="lazy"><figcaption>中羊 <span lang="en">· Medium-sized goats</span></figcaption></figure>
-    </div>
-  </section>
 
   <footer>作者：Shawn · 2026年12月27日</footer>
 </div>
