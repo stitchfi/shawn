@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shawn去羊牧場</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=3">
+<style>
+  /* Goat farm: grassy green with a milk-chocolate accent */
+  :root {
+    --grass: #3f8a3a;
+    --grass-soft: #eaf4e3;
+    --cocoa: #7a4a2a;
+    --on-grass: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --grass: #7cc46f; --grass-soft: #1f2c1b; --cocoa: #d9a27a; --on-grass: #0f1a0d; }
+  }
+
+  .hero {
+    margin: 16px 0 32px; border-radius: 20px; overflow: hidden; background: var(--card);
+    border: 1px solid var(--line); box-shadow: var(--shadow);
+  }
+  .hero img { width: 100%; max-height: 420px; object-fit: cover; display: block; }
+  .hero-text { padding: 24px; display: grid; gap: 4px; }
+  .hero h1 { font-size: clamp(30px, 7vw, 46px); font-weight: 900; margin: 0; letter-spacing: .02em; text-wrap: balance; }
+  .hero h1 span:not(.en-h) { color: var(--grass); }
+  .hero p { margin: 0; max-width: 62ch; }
+
+  .block { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; margin-bottom: 22px; }
+  .block p { margin: 0; max-width: 62ch; }
+  .block p.en-text { margin-top: 2px; }
+  .block p.en-text + p { margin-top: 10px; }
+  .block p b { color: var(--grass); }
+
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: center; }
+  .split img { width: 100%; border-radius: 14px; display: block; }
+
+  .milk svg { width: 100%; max-width: 220px; height: auto; display: block; margin: 0 auto; }
+
+  /* Plan A vs. rainy day */
+  .change { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+  .change > div { border-radius: 14px; padding: 12px 14px; border: 2px dashed var(--line); }
+  .change > div.rain { border: 2px solid var(--grass); background: var(--grass-soft); }
+  .change h3 { margin: 0 0 6px; font-size: 16px; }
+  .change ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; }
+  .change .was { color: var(--muted); }
+
+  /* Big goats vs. baby goats */
+  .goats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-top: 14px; }
+  .goat-card { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); }
+  .goat-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .goat-card .body { padding: 12px 14px 14px; }
+  .goat-card .verdict { display: inline-block; font-weight: 900; border-radius: 999px; padding: 2px 12px; margin-bottom: 6px; }
+  .yes .verdict { background: var(--grass); color: var(--on-grass); }
+  .no .verdict { background: #d8343a; color: #fff; }
+  .goat-card .verdict .en-text { display: inline; color: inherit; margin-left: 4px; font-weight: 700; }
+
+  .warn { display: flex; gap: 12px; align-items: center; margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: #fff3d6; color: #5a3d00; }
+  .warn svg { width: 52px; height: 52px; flex: none; }
+  .warn p { color: inherit; }
+  .warn .en-text { color: #7a5a1a; }
+  @media (prefers-color-scheme: dark) { .warn { background: #3a2c0f; color: #ffe3a3; } .warn .en-text { color: #e8c98a; } }
+
+  .pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 14px; }
+  .pics figure { margin: 0; }
+  .pics img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: var(--grass-soft); }
+  .pics figcaption { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="back"><a href="../">← 回到 Shawn 的作品集 <span lang="en">Back to home</span></a></nav>
+  <p class="page-date">網頁製作日期：2026年12月27日 <span lang="en">Page made: December 27, 2026</span></p>
+
+  <section class="hero">
+    <img src="photos/feeding-grass.jpg" alt="一隻羊從欄杆中間伸出頭來吃綠色的草">
+    <div class="hero-text" data-read>
+      <h1>我去了<span>羊牧場</span><span class="en-h" lang="en">My Trip to the Goat Farm</span></h1>
+      <p>我去了羊牧場！我喝了巧克力羊奶，還去餵羊。</p>
+      <p class="en-text" lang="en">I went to a goat farm! I drank chocolate goat milk, and I fed the goats.</p>
+      <div class="read-row"><span class="read-slot"></span></div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>巧克力羊奶<span class="en-h" lang="en">Chocolate Goat Milk</span></h2><span class="read-slot"></span></div>
+    <div class="split">
+      <div>
+        <p>我先去喝了<b>巧克力羊奶</b>。喝起來很好喝，跟<b>巧克力牛奶</b>一樣！</p>
+        <p class="en-text" lang="en">First I drank chocolate goat milk. It tasted really good, just like chocolate cow's milk!</p>
+      </div>
+      <div class="milk" aria-hidden="true">
+        <svg viewBox="0 0 200 220">
+          <ellipse cx="100" cy="208" rx="62" ry="8" fill="#000" opacity=".1"/>
+          <rect x="78" y="10" width="44" height="18" rx="5" fill="var(--grass)"/>
+          <path d="M80 28 H120 V54 Q148 66 148 98 V196 Q148 206 138 206 H62 Q52 206 52 196 V98 Q52 66 80 54 Z" fill="#fffdf8" stroke="var(--line)" stroke-width="3"/>
+          <path d="M55 112 H145 V196 Q145 203 138 203 H62 Q55 203 55 196 Z" fill="#8a5636"/>
+          <path d="M55 112 Q78 104 100 112 T145 112" fill="#a26a45"/>
+          <rect x="66" y="132" width="68" height="50" rx="8" fill="#fffdf8"/>
+          <!-- goat face on the label -->
+          <ellipse cx="100" cy="158" rx="13" ry="15" fill="#f4efe6" stroke="#8a5636" stroke-width="2"/>
+          <path d="M88 148 L78 142 M112 148 L122 142" stroke="#8a5636" stroke-width="3" stroke-linecap="round"/>
+          <path d="M92 144 Q90 134 96 136 M108 144 Q110 134 104 136" stroke="#8a5636" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <circle cx="95" cy="155" r="2" fill="#3a2418"/><circle cx="105" cy="155" r="2" fill="#3a2418"/>
+          <path d="M97 165 Q100 168 103 165" stroke="#3a2418" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M100 172 L97 180 M100 172 L103 180" stroke="#8a5636" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>下雨天去二樓餵羊<span class="en-h" lang="en">Feeding Goats on a Rainy Day</span></h2><span class="read-slot"></span></div>
+    <p>喝完以後，我們出去外面，去<b>二樓</b>餵羊。</p>
+    <p class="en-text" lang="en">After that, we went outside and up to the second floor to feed the goats.</p>
+    <div class="change">
+      <div>
+        <h3>原本<span class="en-text" lang="en">The usual way</span></h3>
+        <ul class="was">
+          <li>會有一個導覽，帶我們去餵羊。<span class="en-text" lang="en">A guide takes you to feed the goats.</span></li>
+          <li>餵羊的草要用買的。<span class="en-text" lang="en">You have to buy the grass for the goats.</span></li>
+        </ul>
+      </div>
+      <div class="rain">
+        <h3>那天下雨了，所以<span class="en-text" lang="en">It rained that day, so</span></h3>
+        <ul>
+          <li>我們去外面的二樓餵羊。<span class="en-text" lang="en">we fed the goats on the second floor outside.</span></li>
+          <li>草可以<b>直接拿</b>，不用買！<span class="en-text" lang="en">we could just take the grass, without buying it!</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pics">
+      <figure><img src="photos/reaching-grass.jpg" alt="好幾隻羊伸長脖子吃草" loading="lazy"><figcaption>羊伸長脖子吃草 <span lang="en">· Goats stretching for the grass</span></figcaption></figure>
+      <figure><img src="photos/eating-grass.jpg" alt="一隻羊在欄杆邊咬著綠色的草" loading="lazy"><figcaption>咬到草了 <span lang="en">· Got the grass!</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>大羊和小羊<span class="en-h" lang="en">Big Goats and Baby Goats</span></h2><span class="read-slot"></span></div>
+    <div class="goats">
+      <div class="goat-card yes">
+        <img src="photos/big-goat.jpg" alt="一隻白色的大羊" loading="lazy">
+        <div class="body">
+          <span class="verdict">可以餵<span class="en-text" lang="en">OK to feed</span></span>
+          <p><b>大羊</b>可以餵，因為牠們夠大。</p>
+          <p class="en-text" lang="en">You can feed the big goats, because they are big enough.</p>
+        </div>
+      </div>
+      <div class="goat-card no">
+        <img src="photos/kids-eating-feed.jpg" alt="小羊從欄杆下面低頭吃羊飼料" loading="lazy">
+        <div class="body">
+          <span class="verdict">不能餵<span class="en-text" lang="en">Don't feed</span></span>
+          <p><b>小羊</b>不能餵，因為牠們太小了，要吃<b>羊飼料</b>。</p>
+          <p class="en-text" lang="en">You can't feed the baby goats, because they are too small. They need to eat goat feed.</p>
+        </div>
+      </div>
+    </div>
+    <div class="warn">
+      <svg viewBox="0 0 60 60" aria-hidden="true">
+        <path d="M30 4 L57 52 H3 Z" fill="#f2c14e" stroke="#c99a26" stroke-width="3" stroke-linejoin="round"/>
+        <!-- a hand -->
+        <path d="M22 46 V32 Q22 29 24.5 29 Q27 29 27 32 V38 M27 37 V28 Q27 25 29.5 25 Q32 25 32 28 V37 M32 36 V29 Q32 26.5 34.5 26.5 Q37 26.5 37 29 V38 Q37 46 30 46 Z" fill="#fff" stroke="#5a3d00" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <p>餵大羊的時候要小心，不要讓你的<b>手被咬到</b>！</p>
+        <p class="en-text" lang="en">When you feed the big goats, be careful not to let them bite your hand!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>我看到天鵝<span class="en-h" lang="en">I Saw Swans</span></h2><span class="read-slot"></span></div>
+    <p>我在牧場有看到<b>天鵝</b>！</p>
+    <p class="en-text" lang="en">I saw swans at the farm!</p>
+    <div class="pics">
+      <figure><img src="photos/pond.jpg" alt="池塘裡有白色的水鳥在游泳" loading="lazy"><figcaption>池塘 <span lang="en">· The pond</span></figcaption></figure>
+      <figure><img src="photos/koi.jpg" alt="池塘裡紅色的錦鯉" loading="lazy"><figcaption>池塘裡的魚 <span lang="en">· Fish in the pond</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>牧場裡還有<span class="en-h" lang="en">More from the Farm</span></h2>
+    <div class="pics">
+      <figure><img src="photos/goats-at-fence.jpg" alt="羊站在欄杆邊看著我們" loading="lazy"><figcaption>羊在看我們 <span lang="en">· Goats looking at us</span></figcaption></figure>
+      <figure><img src="photos/baby-goats.jpg" alt="一群咖啡色的小羊" loading="lazy"><figcaption>小羊 <span lang="en">· Baby goats</span></figcaption></figure>
+      <figure><img src="photos/baby-goats-feed.jpg" alt="吐根堡羊的牌子和吃飼料的小羊" loading="lazy"><figcaption>吐根堡羊 <span lang="en">· Toggenburg goats</span></figcaption></figure>
+      <figure><img src="photos/goat-pen.jpg" alt="羊圈裡好多隻羊" loading="lazy"><figcaption>羊圈 <span lang="en">· The goat pen</span></figcaption></figure>
+      <figure><img src="photos/wood-chimes.jpg" alt="大樹下的木頭樂器" loading="lazy"><figcaption>大樹下的木琴 <span lang="en">· Wooden chimes under a big tree</span></figcaption></figure>
+    </div>
+  </section>
+
+  <footer>作者：Shawn · 2026年12月27日</footer>
+</div>
+<script src="../read-aloud.js?v=2"></script>
+</body>
+</html>
