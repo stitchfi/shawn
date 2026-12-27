@@ -64,6 +64,26 @@
   .warn .en-text { color: #7a5a1a; }
   @media (prefers-color-scheme: dark) { .warn { background: #3a2c0f; color: #ffe3a3; } .warn .en-text { color: #e8c98a; } }
 
+  .how { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 10px; }
+  .how li { display: flex; gap: 12px; align-items: flex-start; font-size: 17px; }
+  .how .n { flex: none; display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--grass); color: var(--on-grass); font-weight: 900; }
+  .how b { color: var(--grass); }
+  .pet svg { width: 100%; max-width: 360px; height: auto; display: block; margin-top: 12px; }
+
+  .chimes { margin-top: 14px; }
+  .chimes .try { font-weight: 700; margin-bottom: 6px; }
+  .chimes .try .en-text { display: inline; margin-left: 4px; }
+  .bars { display: flex; align-items: flex-start; gap: 10px; }
+  .bars button {
+    width: 46px; border-radius: 6px 6px 10px 10px; border: 2px solid #6b4423; cursor: pointer;
+    background: linear-gradient(90deg, #8a5a33, #b07a4a 45%, #7a4b28); color: #fff8ee;
+    font: 900 15px/1.1 var(--font); display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 2px; padding-bottom: 8px;
+    transform-origin: top center; transition: transform .08s;
+  }
+  .bars button small { font-size: 11px; font-weight: 400; }
+  .bars button.hit { transform: rotate(-4deg) translateY(2px); }
+  .bars button:focus-visible { outline: 3px solid var(--grass); outline-offset: 2px; }
+
   .pics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-top: 14px; }
   .pics figure { margin: 0; }
   .pics img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; display: block; background: var(--grass-soft); }
@@ -142,7 +162,7 @@
     <div class="heading-row"><h2>大羊和小羊<span class="en-h" lang="en">Big Goats and Baby Goats</span></h2><span class="read-slot"></span></div>
     <div class="goats">
       <div class="goat-card yes">
-        <img src="photos/big-goat.jpg" alt="一隻白色的大羊" loading="lazy">
+        <img src="photos/goats-at-fence.jpg" alt="大羊站在欄杆邊" loading="lazy">
         <div class="body">
           <span class="verdict">可以餵<span class="en-text" lang="en">OK to feed</span></span>
           <p><b>大羊</b>可以餵，因為牠們夠大。</p>
@@ -155,6 +175,8 @@
           <span class="verdict">不能餵<span class="en-text" lang="en">Don't feed</span></span>
           <p><b>小羊</b>不能餵，因為牠們太小了，要吃<b>羊飼料</b>。</p>
           <p class="en-text" lang="en">You can't feed the baby goats, because they are too small. They need to eat goat feed.</p>
+          <p>前面有<b>三區</b>小羊，牠們不吃草，牠們吃飼料。</p>
+          <p class="en-text" lang="en">There were three pens of baby goats at the front. They don't eat grass. They eat goat feed.</p>
         </div>
       </div>
     </div>
@@ -172,6 +194,71 @@
   </section>
 
   <section class="block" data-read>
+    <div class="heading-row"><h2>懷孕的羊<span class="en-h" lang="en">A Mother Goat with a Baby Inside</span></h2><span class="read-slot"></span></div>
+    <div class="split">
+      <figure style="margin:0"><img src="photos/big-goat.jpg" alt="一隻肚子很大的白色羊" loading="lazy"></figure>
+      <div>
+        <p>有一隻<b>白色</b>的羊懷孕了。</p>
+        <p class="en-text" lang="en">One white goat was pregnant.</p>
+        <p>因為牠的<b>肚子很大</b>，所以才知道牠懷孕了。牠的肚子裡面住著一隻<b>小寶寶</b>！</p>
+        <p class="en-text" lang="en">We could tell because her belly was really big. There is a baby goat living inside her tummy!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>怎麼摸小羊<span class="en-h" lang="en">How to Pet a Baby Goat</span></h2><span class="read-slot"></span></div>
+    <ol class="how">
+      <li><span class="n" aria-hidden="true">1</span><span>先說「<b>咩咩咩</b>」。<span class="en-text" lang="en">First, say "baa baa baa."</span></span></li>
+      <li><span class="n" aria-hidden="true">2</span><span>要讓牠的眼睛<b>一直看著你</b>，你才能摸牠。<span class="en-text" lang="en">Wait until it keeps looking at you. Then you can pet it.</span></span></li>
+      <li><span class="n" aria-hidden="true">3</span><span>摸的時候要<b>往後摸</b>，要<b>輕輕的</b>。<span class="en-text" lang="en">Pet it from front to back, and be gentle.</span></span></li>
+      <li><span class="n" aria-hidden="true">4</span><span>摸完以後，我們跟小羊說<b>掰掰</b>。<span class="en-text" lang="en">When we finished, we said bye-bye to the goats.</span></span></li>
+      <li><span class="n" aria-hidden="true">5</span><span>然後我們去<b>一樓洗手</b>。<span class="en-text" lang="en">Then we went down to the first floor to wash our hands.</span></span></li>
+    </ol>
+    <div class="pet" aria-hidden="true">
+      <svg viewBox="0 0 300 130">
+        <!-- baby goat -->
+        <ellipse cx="150" cy="86" rx="62" ry="26" fill="#c99a6b"/>
+        <rect x="104" y="96" width="9" height="28" rx="4" fill="#a87a4e"/><rect x="124" y="98" width="9" height="26" rx="4" fill="#a87a4e"/>
+        <rect x="168" y="98" width="9" height="26" rx="4" fill="#a87a4e"/><rect x="188" y="96" width="9" height="28" rx="4" fill="#a87a4e"/>
+        <ellipse cx="82" cy="64" rx="22" ry="18" fill="#d9ae80"/>
+        <path d="M64 56 Q48 58 50 68 Q60 66 68 62 Z" fill="#a87a4e"/>
+        <path d="M98 54 Q110 50 112 58 Q104 62 96 60 Z" fill="#a87a4e"/>
+        <circle cx="76" cy="62" r="3" fill="#2a1a14"/><circle cx="77" cy="61" r="1" fill="#fff"/>
+        <ellipse cx="66" cy="72" rx="5" ry="3.5" fill="#8a5a3a"/>
+        <text x="40" y="28" font-size="15" font-weight="700" fill="var(--grass)" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">咩咩咩～</text>
+        <!-- stroke direction: front to back -->
+        <path d="M118 52 Q150 40 196 52" stroke="var(--grass)" stroke-width="4" fill="none" stroke-dasharray="8 7" stroke-linecap="round"/>
+        <path d="M188 44 L198 52 L187 58" stroke="var(--grass)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="236" y="56" font-size="13" font-weight="700" fill="var(--muted)" text-anchor="middle" font-family="Noto Sans TC, Microsoft JhengHei, sans-serif">往後摸</text>
+        <text x="236" y="72" font-size="11" fill="var(--muted)" text-anchor="middle" font-family="sans-serif">front to back</text>
+      </svg>
+    </div>
+  </section>
+
+  <section class="block" data-read>
+    <div class="heading-row"><h2>可以敲的木琴<span class="en-h" lang="en">The Wooden Chimes</span></h2><span class="read-slot"></span></div>
+    <div class="split">
+      <figure style="margin:0"><img src="photos/wood-chimes.jpg" alt="大樹下用木頭做的、可以敲的樂器" loading="lazy" style="aspect-ratio:4/5;object-fit:cover"></figure>
+      <div>
+        <p>外面還有一個<b>木頭的東西</b>，是可以敲的。</p>
+        <p class="en-text" lang="en">Outside there was also a wooden thing that you can hit to make sounds.</p>
+        <p><b>最長的</b>是最低音，<b>最短的</b>是最高音。</p>
+        <p class="en-text" lang="en">The longest piece makes the lowest sound, and the shortest piece makes the highest sound.</p>
+        <div class="chimes">
+          <p class="try" aria-hidden="true">按按看！<span class="en-text" lang="en">Tap to play!</span></p>
+          <div class="bars" role="group" aria-label="可以按的木琴">
+            <button type="button" data-f="196" style="height:150px" aria-label="最長，最低音">低<small lang="en">low</small></button>
+            <button type="button" data-f="247" style="height:126px" aria-label="第二長">　</button>
+            <button type="button" data-f="294" style="height:104px" aria-label="第三長">　</button>
+            <button type="button" data-f="392" style="height:84px" aria-label="最短，最高音">高<small lang="en">high</small></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" data-read>
     <div class="heading-row"><h2>我看到天鵝<span class="en-h" lang="en">I Saw Swans</span></h2><span class="read-slot"></span></div>
     <p>我在牧場有看到<b>天鵝</b>！</p>
     <p class="en-text" lang="en">I saw swans at the farm!</p>
@@ -184,16 +271,38 @@
   <section class="block">
     <h2>牧場裡還有<span class="en-h" lang="en">More from the Farm</span></h2>
     <div class="pics">
-      <figure><img src="photos/goats-at-fence.jpg" alt="羊站在欄杆邊看著我們" loading="lazy"><figcaption>羊在看我們 <span lang="en">· Goats looking at us</span></figcaption></figure>
       <figure><img src="photos/baby-goats.jpg" alt="一群咖啡色的小羊" loading="lazy"><figcaption>小羊 <span lang="en">· Baby goats</span></figcaption></figure>
       <figure><img src="photos/baby-goats-feed.jpg" alt="吐根堡羊的牌子和吃飼料的小羊" loading="lazy"><figcaption>吐根堡羊 <span lang="en">· Toggenburg goats</span></figcaption></figure>
       <figure><img src="photos/goat-pen.jpg" alt="羊圈裡好多隻羊" loading="lazy"><figcaption>羊圈 <span lang="en">· The goat pen</span></figcaption></figure>
-      <figure><img src="photos/wood-chimes.jpg" alt="大樹下的木頭樂器" loading="lazy"><figcaption>大樹下的木琴 <span lang="en">· Wooden chimes under a big tree</span></figcaption></figure>
     </div>
   </section>
 
   <footer>作者：Shawn · 2026年12月27日</footer>
 </div>
+<script>
+  /* Wooden chimes: a short woody "tok" per bar, longer bar = lower note */
+  (function () {
+    let ctx = null;
+    function tok(f) {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = ctx.currentTime, g = ctx.createGain();
+      g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.5, t + 0.005);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+      [1, 2.76].forEach((m, i) => {
+        const o = ctx.createOscillator(), og = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = f * m;
+        og.gain.value = i ? 0.25 : 1;
+        o.connect(og); og.connect(g); o.start(t); o.stop(t + 1);
+      });
+    }
+    document.querySelectorAll('.bars button').forEach(b => b.addEventListener('click', () => {
+      tok(Number(b.dataset.f));
+      b.classList.add('hit'); setTimeout(() => b.classList.remove('hit'), 140);
+    }));
+  })();
+</script>
 <script src="../read-aloud.js?v=2"></script>
 </body>
 </html>
